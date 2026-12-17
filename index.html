@@ -1,1124 +1,2998 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alta Performance no Atendimento Imobiliário | BI & Analytics</title>
-  
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- FontAwesome Icons CDN -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  
-  <!-- Chart.js CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CP Nacional — Imóveis de alto padrão e veraneio em Porto das Dunas, Aquiraz (região do Beach Park) e litoral do Ceará. Atendimento consultivo exclusivo para compradores e investidores de todo o Brasil." />
+  <title>CP Nacional | Imóveis de Luxo e Investimento no Litoral do Ceará</title>
 
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#eff6ff',
-              100: '#dbeafe',
-              500: '#3b82f6',
-              600: '#2563eb',
-              700: '#1d4ed8',
-              900: '#1e3a8a',
-            },
-            joao: '#2563eb',
-            arthur: '#f59e0b',
-            murilo: '#10b981',
-            izabel: '#8b5cf6',
-            nivea: '#06b6d4',
-          }
-        }
-      }
-    }
-  </script>
+  <!-- Tipografia moderna e elegante: Montserrat (títulos) + Inter (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
-    /* Custom Scrollbars */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0f172a;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #334155;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #475569;
+    /* =====================================================================
+       1. VARIÁVEIS DE IDENTIDADE VISUAL (PALETA NÁUTICA, SOLAR E SOFISTICADA)
+       ===================================================================== */
+    :root {
+      /* Azuis (credibilidade + mar do Ceará) */
+      --navy-deep: #061A30;
+      --navy: #0B2545;
+      --navy-light: #133A66;
+      --turquoise: #00A8B5;
+      --turquoise-dark: #007F8E;
+      --turquoise-soft: #E6F7F8;
+
+      /* Amarelo-ouro / solar (harmonizado com a logo Ciro Paiva / CP) */
+      --gold-logo: #FFE100;
+      --gold: #F5C400;
+      --gold-hover: #E0B200;
+      --gold-soft: #FFF8D6;
+
+      /* Neutros e areia claros */
+      --white: #FFFFFF;
+      --sand: #F7F4EE;
+      --sand-dark: #E8E1D4;
+      --text-dark: #152232;
+      --text-muted: #526275;
+      --border: #E2E7EE;
+
+      /* Status / Ações */
+      --whatsapp: #25D366;
+      --whatsapp-hover: #1EB857;
+      --success: #0F8A5F;
+      --danger: #C93B3B;
+
+      /* Tipografia, bordas e sombras */
+      --font-heading: 'Montserrat', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 6px 20px rgba(6, 26, 48, 0.06);
+      --shadow-md: 0 14px 36px rgba(6, 26, 48, 0.12);
+      --shadow-lg: 0 24px 60px rgba(6, 26, 48, 0.22);
+      --transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1220px;
     }
 
-    /* Card Glow Effect */
-    .glow-card {
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Reset moderno */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    .glow-card:hover {
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-dark);
+      background-color: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    img, video, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 96px 0;
+    }
+
+    .section-sand {
+      background-color: var(--sand);
+    }
+
+    .section-navy {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 65%, var(--navy-light) 100%);
+      color: var(--white);
+    }
+
+    /* Títulos de seção */
+    .section-header {
+      max-width: 720px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--turquoise-dark);
+      background: var(--turquoise-soft);
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow-gold {
+      color: var(--gold-logo);
+      background: rgba(255, 225, 0, 0.12);
+      border: 1px solid rgba(255, 225, 0, 0.35);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      line-height: 1.2;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.94rem;
+      letter-spacing: 0.02em;
+      padding: 15px 28px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition), border-color var(--transition), color var(--transition);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: var(--navy-deep);
+      box-shadow: 0 10px 26px rgba(245, 196, 0, 0.35);
+    }
+
+    .btn-gold:hover {
+      background-color: var(--gold-hover);
       transform: translateY(-2px);
-      box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.15), 0 8px 10px -6px rgba(59, 130, 246, 0.1);
+      box-shadow: 0 14px 32px rgba(245, 196, 0, 0.45);
     }
 
-    /* Print Styles */
-    @media print {
-      body {
-        background: #ffffff !important;
-        color: #000000 !important;
+    .btn-outline-white {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-outline-white:hover {
+      background: var(--white);
+      color: var(--navy-deep);
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn-navy {
+      background-color: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-navy:hover {
+      background-color: var(--navy-light);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-whatsapp {
+      background-color: var(--whatsapp);
+      color: var(--white);
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.32);
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.42);
+    }
+
+    .btn-sm {
+      padding: 10px 20px;
+      font-size: 0.85rem;
+    }
+
+    /* =====================================================================
+       2. CABEÇALHO FIXO (TRANSPARENTE -> AZUL-MARINHO AO ROLAR)
+       ===================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 18px 0;
+      transition: background-color 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease;
+    }
+
+    .navbar.scrolled {
+      background-color: rgba(6, 26, 48, 0.96);
+      backdrop-filter: blur(12px);
+      padding: 12px 0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    /* Logo CP Nacional (Ciro Paiva Imobiliária) */
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+    }
+
+    /* Caso prefira usar sua imagem PNG com fundo transparente:
+       .brand-logo-img { height: 48px; width: auto; } */
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-title {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-logo);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-heading);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+      position: relative;
+      padding: 6px 0;
+      transition: color var(--transition);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--gold-logo);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-logo);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Botão menu mobile */
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: var(--white);
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =====================================================================
+       3. HERO SECTION EM TELA CHEIA (100VH) COM VÍDEO
+       ===================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-color: var(--navy-deep);
+      color: var(--white);
+      padding: 120px 0 90px;
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      filter: saturate(1.08);
+    }
+
+    /* Sobreposição escura sutil em gradiente azul-marinho para leitura perfeita */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(6, 26, 48, 0.72) 0%, rgba(6, 26, 48, 0.45) 45%, rgba(6, 26, 48, 0.82) 100%),
+        linear-gradient(90deg, rgba(6, 26, 48, 0.65) 0%, rgba(0, 127, 142, 0.18) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      text-align: left;
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 5vw, 3.85rem);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 22px;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-title span {
+      color: var(--gold-logo);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.02rem, 1.8vw, 1.24rem);
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 650px;
+      margin-bottom: 36px;
+      font-weight: 400;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 26px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .hero-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 500;
+    }
+
+    .hero-trust-item svg {
+      color: var(--gold-logo);
+      flex-shrink: 0;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      animation: bounceDown 2.2s infinite;
+    }
+
+    @keyframes bounceDown {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 8px); }
+    }
+
+    /* =====================================================================
+       4. SEÇÃO: POR QUE INVESTIR NO CEARÁ / AQUIRAZ (BEACH PARK)
+       ===================================================================== */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 60px;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 30px 28px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+    }
+
+    .stat-box {
+      text-align: center;
+      padding: 10px 14px;
+      position: relative;
+    }
+
+    .stat-box:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: -10px;
+      top: 15%;
+      height: 70%;
+      width: 1px;
+      background-color: var(--border);
+    }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .stat-number span {
+      color: var(--turquoise-dark);
+    }
+
+    .stat-label {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .benefit-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 32px 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(0, 168, 181, 0.45);
+    }
+
+    .benefit-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--turquoise-soft), #D2F1F3);
+      color: var(--turquoise-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .benefit-card.highlight .benefit-icon {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      color: var(--gold-logo);
+    }
+
+    .benefit-card h3 {
+      font-size: 1.16rem;
+      color: var(--navy-deep);
+    }
+
+    .benefit-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       5. VITRINE DE EMPREENDIMENTOS (PORTFÓLIO CLICÁVEL)
+       ===================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 42px;
+    }
+
+    .filter-btn {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background-color: var(--white);
+      color: var(--navy);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--turquoise);
+      color: var(--turquoise-dark);
+    }
+
+    .filter-btn.active {
+      background-color: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+      box-shadow: 0 8px 20px rgba(11, 37, 69, 0.22);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .property-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .property-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(0, 168, 181, 0.4);
+    }
+
+    .property-card:focus-visible {
+      outline: 3px solid var(--turquoise);
+      outline-offset: 3px;
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--navy), var(--turquoise-dark));
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .property-card:hover .card-media img {
+      transform: scale(1.07);
+    }
+
+    .card-badges {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .status-badge {
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .badge-lancamento {
+      background-color: var(--gold);
+      color: var(--navy-deep);
+    }
+
+    .badge-pronto {
+      background-color: var(--turquoise);
+      color: var(--white);
+    }
+
+    .badge-planta {
+      background-color: var(--navy);
+      color: var(--white);
+    }
+
+    .tag-destaque {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--white);
+      background: rgba(6, 26, 48, 0.72);
+      padding: 5px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-location {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--turquoise-dark);
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 1.24rem;
+      margin-bottom: 10px;
+      color: var(--navy-deep);
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .card-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+      font-size: 0.84rem;
+      color: var(--text-dark);
+      font-weight: 500;
+    }
+
+    .spec-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .spec-item svg {
+      color: var(--turquoise-dark);
+      flex-shrink: 0;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-price-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .card-price-val {
+      font-family: var(--font-heading);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .btn-ver-mais {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-heading);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 6px 0;
+      transition: color var(--transition), gap var(--transition);
+    }
+
+    .property-card:hover .btn-ver-mais {
+      color: var(--turquoise-dark);
+      gap: 10px;
+    }
+
+    .portfolio-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 30px;
+    }
+
+    /* =====================================================================
+       6. SOBRE A CP NACIONAL (SEGURANÇA JURÍDICA À DISTÂNCIA)
+       ===================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-image-frame {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      aspect-ratio: 4 / 4.4;
+      background: var(--navy);
+    }
+
+    .about-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-floating-card {
+      position: absolute;
+      bottom: -24px;
+      right: -20px;
+      background: var(--navy-deep);
+      color: var(--white);
+      padding: 22px 26px;
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--gold-logo);
+      box-shadow: var(--shadow-lg);
+      max-width: 260px;
+    }
+
+    .about-floating-card strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      color: var(--gold-logo);
+      margin-bottom: 4px;
+    }
+
+    .about-floating-card span {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      font-size: 1rem;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin: 28px 0 34px;
+    }
+
+    .pillar-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--sand);
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--sand-dark);
+    }
+
+    .pillar-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: var(--gold-logo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pillar-item h4 {
+      font-size: 0.94rem;
+      margin-bottom: 3px;
+    }
+
+    .pillar-item p {
+      font-size: 0.82rem;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* =====================================================================
+       7. FORMULÁRIO DE CAPTAÇÃO (LEAD)
+       ===================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .contact-info h2 {
+      color: var(--white);
+      font-size: clamp(1.85rem, 3vw, 2.55rem);
+      margin-bottom: 18px;
+    }
+
+    .contact-info p {
+      color: rgba(255, 255, 255, 0.84);
+      margin-bottom: 32px;
+      font-size: 1.02rem;
+    }
+
+    .process-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--navy-deep);
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-item h4 {
+      color: var(--white);
+      font-size: 1rem;
+      margin-bottom: 3px;
+    }
+
+    .step-item p {
+      font-size: 0.88rem;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .lead-card {
+      background: var(--white);
+      color: var(--text-dark);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .lead-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .lead-card > p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 7px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: #FAFBFD;
+      color: var(--text-dark);
+      transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--turquoise);
+      background-color: var(--white);
+      box-shadow: 0 0 0 4px rgba(0, 168, 181, 0.14);
+    }
+
+    .form-control.error {
+      border-color: var(--danger);
+    }
+
+    .interest-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .interest-option {
+      position: relative;
+    }
+
+    .interest-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .interest-option span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all var(--transition);
+      text-align: center;
+      background-color: #FAFBFD;
+    }
+
+    .interest-option input:checked + span {
+      border-color: var(--navy);
+      background-color: var(--navy);
+      color: var(--gold-logo);
+      box-shadow: 0 6px 16px rgba(11, 37, 69, 0.18);
+    }
+
+    .form-error {
+      color: var(--danger);
+      font-size: 0.8rem;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    .lead-submit {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .form-privacy {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .form-success.visible {
+      display: block;
+    }
+
+    .success-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: rgba(15, 138, 95, 0.12);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .form-success h4 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: var(--navy-deep);
+    }
+
+    .form-success p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    /* =====================================================================
+       8. RODAPÉ COMPLETO EM AZUL-MARINHO
+       ===================================================================== */
+    .footer {
+      background-color: #041222;
+      color: rgba(255, 255, 255, 0.8);
+      padding: 72px 0 28px;
+      border-top: 3px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand p {
+      font-size: 0.88rem;
+      margin-top: 16px;
+      max-width: 310px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .footer h4 {
+      color: var(--white);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+      letter-spacing: 0.03em;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-logo);
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .footer-contact-item svg {
+      color: var(--gold-logo);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .creci-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: rgba(255, 225, 0, 0.1);
+      border: 1px solid rgba(255, 225, 0, 0.35);
+      color: var(--gold-logo);
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .social-list {
+      display: flex;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .social-link {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      transition: all var(--transition);
+    }
+
+    .social-link:hover {
+      background: var(--gold);
+      color: var(--navy-deep);
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* =====================================================================
+       9. MODAL DETALHADO DO EMPREENDIMENTO
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(4, 18, 34, 0.82);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(20px) scale(0.98);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 10;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(6, 26, 48, 0.78);
+      color: var(--white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+      transition: background-color var(--transition), transform var(--transition);
+    }
+
+    .modal-close:hover {
+      background: var(--gold);
+      color: var(--navy-deep);
+      transform: rotate(90deg);
+    }
+
+    .modal-gallery {
+      position: relative;
+      background: var(--navy-deep);
+    }
+
+    .modal-main-image-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      max-height: 420px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .modal-main-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.25s ease;
+    }
+
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(6, 26, 48, 0.65);
+      color: var(--white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--transition);
+    }
+
+    .gallery-nav:hover {
+      background: var(--gold);
+      color: var(--navy-deep);
+    }
+
+    .gallery-prev { left: 16px; }
+    .gallery-next { right: 16px; }
+
+    .modal-thumbs {
+      display: flex;
+      gap: 10px;
+      padding: 12px 24px;
+      background: #081F38;
+      overflow-x: auto;
+    }
+
+    .modal-thumb {
+      width: 84px;
+      height: 54px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.6;
+      flex-shrink: 0;
+      padding: 0;
+      background: none;
+      transition: opacity var(--transition), border-color var(--transition);
+    }
+
+    .modal-thumb.active,
+    .modal-thumb:hover {
+      opacity: 1;
+      border-color: var(--gold-logo);
+    }
+
+    .modal-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-body {
+      padding: 32px 36px 36px;
+    }
+
+    .modal-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      color: var(--navy-deep);
+      margin-bottom: 6px;
+    }
+
+    .modal-location {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--turquoise-dark);
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+
+    .modal-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      background: var(--sand);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      border: 1px solid var(--sand-dark);
+    }
+
+    .modal-spec-box span {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .modal-spec-box strong {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      color: var(--navy-deep);
+    }
+
+    .modal-description {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .modal-features-title {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      color: var(--navy-deep);
+    }
+
+    .modal-features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 20px;
+      list-style: none;
+      margin-bottom: 30px;
+    }
+
+    .modal-features li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+    }
+
+    .modal-features svg {
+      color: var(--turquoise-dark);
+      flex-shrink: 0;
+    }
+
+    .modal-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    /* =====================================================================
+       10. BOTÃO FLUTUANTE DO WHATSAPP
+       ===================================================================== */
+    .whatsapp-float {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 1500;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--whatsapp);
+      color: var(--white);
+      padding: 14px;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.42);
+      transition: transform var(--transition), background-color var(--transition), padding var(--transition);
+    }
+
+    .whatsapp-float::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      border: 2px solid var(--whatsapp);
+      animation: pulseRing 2.2s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(1.42); opacity: 0; }
+    }
+
+    .whatsapp-float:hover {
+      background: var(--whatsapp-hover);
+      transform: translateY(-3px);
+      padding: 14px 20px;
+    }
+
+    .whatsapp-float-label {
+      max-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: max-width 0.35s ease;
+    }
+
+    .whatsapp-float:hover .whatsapp-float-label {
+      max-width: 190px;
+    }
+
+    /* =====================================================================
+       11. ANIMAÇÕES SUAVES AO ROLAR (SCROLL REVEAL)
+       ===================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Respeito à preferência de movimento reduzido */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .scroll-indicator, .whatsapp-float::before { animation: none; }
+    }
+
+    /* =====================================================================
+       12. RESPONSIVIDADE (TABLETS E CELULARES)
+       ===================================================================== */
+    @media (max-width: 1024px) {
+      .benefits-grid,
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
-      .no-print {
+
+      .stats-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat-box:nth-child(2)::after {
+        display: none;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+
+      .about-floating-card {
+        right: 16px;
+        bottom: 16px;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links,
+      .nav-actions .btn-whatsapp {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links.mobile-open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: min(82vw, 320px);
+        height: 100vh;
+        background: var(--navy-deep);
+        padding: 96px 28px 36px;
+        gap: 22px;
+        align-items: flex-start;
+        box-shadow: -12px 0 36px rgba(0, 0, 0, 0.35);
+        z-index: 999;
+      }
+
+      .nav-links.mobile-open a {
+        font-size: 1.1rem;
+      }
+
+      .menu-toggle.open {
+        position: relative;
+        z-index: 1001;
+      }
+
+      .modal-specs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .modal-features {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-body {
+        padding: 24px 20px 28px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .section {
+        padding: 72px 0;
+      }
+
+      .hero {
+        padding: 110px 0 80px;
+      }
+
+      .hero-ctas .btn {
+        width: 100%;
+      }
+
+      .stats-strip,
+      .benefits-grid,
+      .portfolio-grid,
+      .pillars-grid,
+      .interest-options,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-box::after {
         display: none !important;
       }
-      .print-page {
-        page-break-after: always;
-        height: auto !important;
-        overflow: visible !important;
-      }
-    }
 
-    /* Script highlight styles */
-    .script-highlight {
-      background-color: rgba(59, 130, 246, 0.2);
-      color: #93c5fd;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-weight: 600;
+      .stat-box {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 16px;
+      }
+
+      .stat-box:last-child {
+        border-bottom: none;
+        padding-bottom: 6px;
+      }
+
+      .lead-card {
+        padding: 28px 22px;
+      }
+
+      .about-floating-card {
+        position: static;
+        margin-top: 16px;
+        max-width: 100%;
+      }
+
+      .whatsapp-float {
+        right: 16px;
+        bottom: 16px;
+      }
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col overflow-x-hidden selection:bg-brand-500 selection:text-white">
+<body>
 
-  <!-- ================= TOP NAVIGATION BAR ================= -->
-  <header class="no-print bg-slate-900/90 border-b border-slate-800 sticky top-0 z-40 backdrop-blur-md px-4 lg:px-8 py-3 transition-all">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
-      
-      <!-- Brand & Title -->
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white font-black text-xl shadow-lg shadow-brand-500/20">
-          <i class="fa-solid fa-chart-line"></i>
+  <!-- =====================================================================
+       MENU DE NAVEGAÇÃO SUPERIOR FIXO
+       ===================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand" aria-label="CP Nacional - Início">
+        <!--
+          LOGO CP (RECRIAÇÃO EM SVG FIEL À MARCA CIRO PAIVA IMOBILIÁRIA).
+          Para usar o arquivo PNG original com fundo transparente, substitua o <svg> abaixo por:
+          <img src="sua-logo-cp-transparente.png" alt="CP Nacional" class="brand-logo-img" />
+        -->
+        <svg class="brand-icon" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g fill="#FFE100">
+            <!-- Letra C estilizada (curva náutica) -->
+            <path d="M46 12 L52 10 L62 43 L56 45 L51 28 C37 31 28 43 30 58 C32 72 44 82 58 80 L59 86 C35 90 14 77 11 55 C8 34 22 18 46 12 Z"/>
+            <path d="M12 28 C21 20 33 15 47 13 L48 25 C30 28 20 42 22 60 C23 70 28 78 35 83 C21 82 12 72 11 56 C10 46 10 35 12 28 Z"/>
+            <!-- Letra P estilizada (curva de vela) -->
+            <path d="M61 12 L68 10 L87 77 L80 79 Z"/>
+            <path d="M62 12 C88 4 112 10 112 31 C112 49 95 60 76 62 L73 50 C88 47 97 39 97 29 C97 19 85 13 62 12 Z"/>
+          </g>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">CP Nacional</span>
+          <span class="brand-sub">Ciro Paiva Imobiliária</span>
         </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="font-display font-extrabold text-slate-100 text-base md:text-lg leading-tight">
-              Alta Performance no Atendimento
-            </h1>
-            <span class="bg-brand-500/20 border border-brand-500/30 text-brand-400 text-xs font-semibold px-2 py-0.5 rounded-full">BI Imobiliário</span>
-          </div>
-          <p class="text-xs text-slate-400 hidden sm:block">Análise de Desempenho e Forças da Equipe</p>
-        </div>
-      </div>
+      </a>
 
-      <!-- Mode Switcher Tabs -->
-      <nav class="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800/80 text-xs sm:text-sm font-medium">
-        <button id="tab-slides" onclick="switchView('slides')" class="px-3 sm:px-4 py-2 rounded-lg flex items-center gap-2 transition-all bg-brand-600 text-white font-semibold shadow-md">
-          <i class="fa-solid fa-desktop"></i>
-          <span>Apresentação</span>
-        </button>
-        <button id="tab-dashboard" onclick="switchView('dashboard')" class="px-3 sm:px-4 py-2 rounded-lg flex items-center gap-2 transition-all text-slate-400 hover:text-white hover:bg-slate-900">
-          <i class="fa-solid fa-chart-column"></i>
-          <span>Dashboard BI</span>
-        </button>
-        <button id="tab-synergy" onclick="switchView('synergy')" class="px-3 sm:px-4 py-2 rounded-lg flex items-center gap-2 transition-all text-slate-400 hover:text-white hover:bg-slate-900">
-          <i class="fa-solid fa-circle-nodes"></i>
-          <span>Matriz de Sinergia</span>
-        </button>
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#sobre">O Projeto</a></li>
+          <li><a href="#regiao">Região</a></li>
+          <li><a href="#empreendimentos">Empreendimentos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
       </nav>
 
-      <!-- Action Tools -->
-      <div class="flex items-center gap-2">
-        <button onclick="toggleScriptPanel()" id="btn-script-toggle" title="Abrir Teleprompter / Script do Apresentador" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition-all">
-          <i class="fa-solid fa-scroll text-brand-400"></i>
-          <span class="hidden lg:inline">Script</span>
-          <span id="script-badge" class="bg-brand-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">!</span>
-        </button>
+      <div class="nav-actions">
+        <a href="#" class="btn btn-whatsapp btn-sm js-whatsapp-link" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.78 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/>
+          </svg>
+          WhatsApp
+        </a>
 
-        <button onclick="window.print()" title="Imprimir / Salvar PDF" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition-all">
-          <i class="fa-solid fa-print text-slate-400"></i>
-          <span class="hidden lg:inline">Exportar</span>
-        </button>
-
-        <button onclick="toggleFullScreen()" title="Tela Cheia" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 p-2 rounded-lg text-xs transition-all">
-          <i class="fa-solid fa-expand text-slate-400"></i>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
         </button>
       </div>
-
     </div>
   </header>
 
-  <!-- ================= MAIN CONTAINER ================= -->
-  <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 lg:p-8 flex flex-col justify-center relative">
+  <main>
+    <!-- =====================================================================
+         1. HERO SECTION COM VÍDEO EM TELA CHEIA (100VH)
+         ===================================================================== -->
+    <section class="hero" id="inicio">
+      <!--
+        ====================================================================
+        TROCAR VÍDEO DE FUNDO AQUI:
+        Substitua o atributo `src` da tag <source> abaixo pelo arquivo MP4
+        (ou WebM) final exibindo barcos velejando e jangadas nas praias do Ceará.
+        Exemplo local: src="assets/videos/ceara-jangadas.mp4"
+        Mantenha `poster` com uma imagem estática leve para carregamento rápido.
+        ====================================================================
+      -->
+      <video
+        class="hero-video"
+        id="heroVideo"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="auto"
+        poster="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80"
+        aria-hidden="true"
+      >
+        <!-- Placeholder gratuito de ondas/mar aéreo (Mixkit) — substitua pelo vídeo de veleiros/jangadas do Ceará -->
+        <source src="https://assets.mixkit.co/videos/51506/51506-720.mp4" type="video/mp4" />
+      </video>
 
-    <!-- ================= VIEW 1: PRESENTATION SLIDES ================= -->
-    <section id="view-slides" class="w-full flex flex-col gap-6">
-      
-      <!-- Slide Frame Header Controls -->
-      <div class="no-print flex items-center justify-between bg-slate-900/60 border border-slate-800/80 rounded-2xl p-3 px-5 text-xs text-slate-400">
-        <div class="flex items-center gap-3">
-          <span class="font-bold text-slate-200 tracking-wider uppercase text-[11px]" id="slide-indicator-label">Slide 1 de 7</span>
-          <div class="w-32 sm:w-48 bg-slate-800 h-2 rounded-full overflow-hidden">
-            <div id="slide-progress-bar" class="bg-gradient-to-r from-brand-600 to-indigo-500 h-full w-[14.28%] transition-all duration-300"></div>
-          </div>
-        </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
 
-        <div class="flex items-center gap-2">
-          <button onclick="prevSlide()" class="p-2 bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 rounded-lg transition-all flex items-center gap-1">
-            <i class="fa-solid fa-chevron-left"></i>
-            <span class="hidden sm:inline">Anterior</span>
-          </button>
-          
-          <button onclick="nextSlide()" class="p-2 bg-brand-600 hover:bg-brand-500 active:scale-95 text-white font-semibold rounded-lg transition-all flex items-center gap-1 px-4">
-            <span class="hidden sm:inline">Próximo</span>
-            <i class="fa-solid fa-chevron-right"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Slide Display Screen -->
-      <div class="relative w-full min-h-[580px] bg-slate-900/80 border border-slate-800/90 rounded-3xl p-6 sm:p-10 md:p-12 shadow-2xl flex flex-col justify-between overflow-hidden">
-        
-        <!-- Slide Content Container -->
-        <div id="slide-viewport" class="w-full h-full flex flex-col justify-between">
-          <!-- Slide content injected dynamically via JS -->
-        </div>
-
-        <!-- Touch/Keyboard Hint Footer -->
-        <div class="no-print mt-6 pt-4 border-t border-slate-800/50 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-2">
-          <span class="flex items-center gap-1.5"><i class="fa-regular fa-keyboard text-brand-400"></i> Use as setas <kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 text-slate-300">←</kbd> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 text-slate-300">→</kbd> para navegar</span>
-          <span class="flex items-center gap-2">
-            <button onclick="goToSlide(0)" class="hover:text-slate-300">1</button> •
-            <button onclick="goToSlide(1)" class="hover:text-slate-300">2</button> •
-            <button onclick="goToSlide(2)" class="hover:text-slate-300">3</button> •
-            <button onclick="goToSlide(3)" class="hover:text-slate-300">4</button> •
-            <button onclick="goToSlide(4)" class="hover:text-slate-300">5</button> •
-            <button onclick="goToSlide(5)" class="hover:text-slate-300">6</button> •
-            <button onclick="goToSlide(6)" class="hover:text-slate-300">7</button>
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow eyebrow-gold">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            Porto das Dunas • Aquiraz • Ceará
           </span>
+
+          <h1 class="hero-title">
+            Seu refúgio e investimento <span>pé na areia</span> no melhor do Ceará
+          </h1>
+
+          <p class="hero-subtitle">
+            Oportunidades exclusivas em Aquiraz e no entorno do Beach Park, um dos polos turísticos mais desejados do Brasil. Compra segura e 100% assessorada para investidores de outros estados.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#empreendimentos" class="btn btn-gold">
+              Conhecer Empreendimentos
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#contato" class="btn btn-outline-white">
+              Falar com Especialista
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <div class="hero-trust-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <polyline points="9 12 11 14 15 10"/>
+              </svg>
+              Segurança jurídica na compra à distância
+            </div>
+            <div class="hero-trust-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              Atendimento remoto por vídeo-chamada
+            </div>
+            <div class="hero-trust-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/>
+                <line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+              </svg>
+              A ~25 km do Aeroporto de Fortaleza
+            </div>
+          </div>
         </div>
       </div>
 
+      <a href="#regiao" class="scroll-indicator" aria-label="Rolar para saber mais">
+        <span>Descubra</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </a>
     </section>
 
-    <!-- ================= VIEW 2: BI DASHBOARD ================= -->
-    <section id="view-dashboard" class="hidden w-full flex-col gap-6">
-      
-      <!-- Top Overview Metrics Summary -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 glow-card">
-          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Total de Clientes Atendidos</div>
-          <div class="text-3xl font-extrabold text-white font-display">1.200+</div>
-          <div class="text-xs text-indigo-400 font-medium mt-1"><i class="fa-solid fa-users text-xs mr-1"></i> Izabel lidera com 769</div>
+    <!-- =====================================================================
+         2. POR QUE INVESTIR NO CEARÁ / AQUIRAZ (BEACH PARK)?
+         ===================================================================== -->
+    <section class="section section-sand" id="regiao">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Destino &amp; Valorização</span>
+          <h2 class="section-title">Por que investir em Aquiraz e na região do Beach Park?</h2>
+          <p class="section-subtitle">
+            O litoral leste do Ceará reúne clima privilegiado, conectividade aérea rápida com todo o Brasil e uma âncora turística de classe mundial em plena expansão.
+          </p>
         </div>
 
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 glow-card">
-          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Total de Propostas Geradas</div>
-          <div class="text-3xl font-extrabold text-brand-400 font-display">225+</div>
-          <div class="text-xs text-brand-300 font-medium mt-1"><i class="fa-solid fa-file-signature text-xs mr-1"></i> João (122) e Izabel (103)</div>
+        <!-- Faixa de métricas reais da região -->
+        <div class="stats-strip reveal">
+          <div class="stat-box">
+            <div class="stat-number">25–26 <span>km</span></div>
+            <div class="stat-label">Do Aeroporto Int. de Fortaleza (Pinto Martins)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">24°–31°<span>C</span></div>
+            <div class="stat-label">Temperatura média anual em Aquiraz</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">5 <span>Resorts</span></div>
+            <div class="stat-label">No complexo Beach Park (+800 aptos)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">+30 <span>Atrações</span></div>
+            <div class="stat-label">No Aqua Park (eleito melhor das Américas)</div>
+          </div>
         </div>
 
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 glow-card">
-          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Visitas Realizadas / Agendadas</div>
-          <div class="text-3xl font-extrabold text-amber-400 font-display">109</div>
-          <div class="text-xs text-amber-300 font-medium mt-1"><i class="fa-solid fa-house-user text-xs mr-1"></i> Arthur (19) / Murilo (39) / Izabel (51)</div>
-        </div>
-
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 glow-card">
-          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Retenção de Leads Recepção</div>
-          <div class="text-3xl font-extrabold text-emerald-400 font-display">98.8%</div>
-          <div class="text-xs text-emerald-300 font-medium mt-1"><i class="fa-solid fa-shield-halved text-xs mr-1"></i> Nívea (&lt;1% perda) e Izabel (1.5%)</div>
-        </div>
-      </div>
-
-      <!-- Charts Section Row 1 -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        
-        <!-- Chart 1: Propostas e Visitas por Corretor -->
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
-          <div class="flex items-center justify-between mb-4">
-            <div>
-              <h3 class="font-display font-bold text-lg text-slate-100">Propostas & Visitas por Corretor</h3>
-              <p class="text-xs text-slate-400">Conversão tangível de funil imobiliário</p>
+        <div class="benefits-grid">
+          <article class="benefit-card reveal">
+            <div class="benefit-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/>
+                <line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+              </svg>
             </div>
-            <span class="bg-slate-800 text-slate-300 text-xs px-2.5 py-1 rounded-lg border border-slate-700">Métricas Reais</span>
-          </div>
-          <div class="relative h-64 w-full">
-            <canvas id="chart-conversion"></canvas>
-          </div>
-        </div>
-
-        <!-- Chart 2: Agilidade e Tempo de Resposta -->
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
-          <div class="flex items-center justify-between mb-4">
-            <div>
-              <h3 class="font-display font-bold text-lg text-slate-100">Agilidade e Pronto Atendimento</h3>
-              <p class="text-xs text-slate-400">Mediana de Tempo de Resposta e Taxa de Abandono</p>
-            </div>
-            <span class="bg-slate-800 text-slate-300 text-xs px-2.5 py-1 rounded-lg border border-slate-700">Velocidade</span>
-          </div>
-          <div class="relative h-64 w-full">
-            <canvas id="chart-speed"></canvas>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Detailed Metrics Comparison Table -->
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 overflow-hidden">
-        <div class="flex items-center justify-between mb-4">
-          <div>
-            <h3 class="font-display font-bold text-lg text-slate-100">Matriz de Indicadores Comparativos de Performance</h3>
-            <p class="text-xs text-slate-400">Tabela consolidadora das fortalezas comerciais de cada membro</p>
-          </div>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-sm text-slate-300">
-            <thead class="bg-slate-950 text-slate-400 text-xs uppercase font-semibold border-b border-slate-800">
-              <tr>
-                <th class="py-3 px-4">Corretor</th>
-                <th class="py-3 px-4">Superpoder / Destaque</th>
-                <th class="py-3 px-4">Tempo de Resposta (Mediana)</th>
-                <th class="py-3 px-4">Propostas</th>
-                <th class="py-3 px-4">Visitas</th>
-                <th class="py-3 px-4">Leads / Carteira</th>
-                <th class="py-3 px-4">Perda / Desperdício</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-800/60 font-medium">
-              <tr class="hover:bg-slate-800/40 transition-colors">
-                <td class="py-3.5 px-4 flex items-center gap-2 font-bold text-brand-400">
-                  <div class="w-3 h-3 rounded-full bg-brand-500"></div> João
-                </td>
-                <td class="py-3.5 px-4 text-slate-200">Agilidade &amp; Propostas</td>
-                <td class="py-3.5 px-4"><span class="bg-brand-500/20 text-brand-300 px-2 py-0.5 rounded font-bold">1,3 min</span> (75% &lt;15m)</td>
-                <td class="py-3.5 px-4 font-bold text-emerald-400">122 (20% conversas)</td>
-                <td class="py-3.5 px-4 text-slate-400">-</td>
-                <td class="py-3.5 px-4 text-slate-400">-</td>
-                <td class="py-3.5 px-4 text-emerald-400 font-bold">3,3% sem resposta (Menor)</td>
-              </tr>
-
-              <tr class="hover:bg-slate-800/40 transition-colors">
-                <td class="py-3.5 px-4 flex items-center gap-2 font-bold text-amber-400">
-                  <div class="w-3 h-3 rounded-full bg-amber-500"></div> Arthur
-                </td>
-                <td class="py-3.5 px-4 text-slate-200">Disponibilidade &amp; Relação</td>
-                <td class="py-3.5 px-4">73% em &lt;1h (plantão)</td>
-                <td class="py-3.5 px-4 text-slate-400">-</td>
-                <td class="py-3.5 px-4 font-bold text-amber-400">19 Realizadas (Recorde)</td>
-                <td class="py-3.5 px-4 text-amber-300">1.876 msgs fora do horário</td>
-                <td class="py-3.5 px-4 text-slate-400">Retém cliente 9 dias (vs 2-3d)</td>
-              </tr>
-
-              <tr class="hover:bg-slate-800/40 transition-colors">
-                <td class="py-3.5 px-4 flex items-center gap-2 font-bold text-emerald-400">
-                  <div class="w-3 h-3 rounded-full bg-emerald-500"></div> Murilo
-                </td>
-                <td class="py-3.5 px-4 text-slate-200">Persistência &amp; Fechamento</td>
-                <td class="py-3.5 px-4 text-slate-400">Retoma 2,5x por cliente</td>
-                <td class="py-3.5 px-4 text-slate-400">Líder etapas finais</td>
-                <td class="py-3.5 px-4 text-emerald-400 font-bold">39 conversas em visita</td>
-                <td class="py-3.5 px-4 text-slate-400">Caixa, Cartório, Chaves</td>
-                <td class="py-3.5 px-4 text-emerald-400 font-bold">Apenas 19 saídas (Menor)</td>
-              </tr>
-
-              <tr class="hover:bg-slate-800/40 transition-colors">
-                <td class="py-3.5 px-4 flex items-center gap-2 font-bold text-purple-400">
-                  <div class="w-3 h-3 rounded-full bg-purple-500"></div> Izabel
-                </td>
-                <td class="py-3.5 px-4 text-slate-200">Gestão de Carteira &amp; Recepção</td>
-                <td class="py-3.5 px-4">3,7 horas (Recepção)</td>
-                <td class="py-3.5 px-4 font-bold text-purple-300">103 propostas</td>
-                <td class="py-3.5 px-4 font-bold text-purple-400">51 agendadas (Maior)</td>
-                <td class="py-3.5 px-4 text-purple-300 font-bold">769 Total (691 novos)</td>
-                <td class="py-3.5 px-4 text-emerald-400 font-bold">1,5% não chamados (6 de 408)</td>
-              </tr>
-
-              <tr class="hover:bg-slate-800/40 transition-colors">
-                <td class="py-3.5 px-4 flex items-center gap-2 font-bold text-cyan-400">
-                  <div class="w-3 h-3 rounded-full bg-cyan-500"></div> Nívea
-                </td>
-                <td class="py-3.5 px-4 text-slate-200">Desperdício Zero &amp; Prontidão</td>
-                <td class="py-3.5 px-4 font-bold text-cyan-300">20 min (Mediana)</td>
-                <td class="py-3.5 px-4 text-slate-400">-</td>
-                <td class="py-3.5 px-4 text-slate-400">-</td>
-                <td class="py-3.5 px-4 text-cyan-300">252 leads recebidos</td>
-                <td class="py-3.5 px-4 text-emerald-400 font-bold">&lt;1% não chamados (2 de 252)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ================= VIEW 3: SYNERGY MATRIX & RADAR ================= -->
-    <section id="view-synergy" class="hidden w-full flex-col gap-6">
-      
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        
-        <!-- Radar Chart Card -->
-        <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="bg-indigo-500/20 text-indigo-300 text-xs font-bold px-3 py-1 rounded-full border border-indigo-500/30">Mapeamento Pentagonal</span>
-              <span class="text-xs text-slate-400">Forças Complementares</span>
-            </div>
-            <h3 class="font-display font-extrabold text-2xl text-slate-100">Matriz de Competências do Time</h3>
-            <p class="text-sm text-slate-400 mt-1">
-              Análise comparativa em 5 eixos comerciais chave para a operação imobiliária.
+            <h3>Sol e calor o ano inteiro</h3>
+            <p>
+              Com clima tropical quente, Aquiraz mantém temperaturas entre 24 °C e 31 °C nos 12 meses do ano — estendendo a temporada de praia de junho a janeiro, com período seco prolongado e brisa constante.
             </p>
-          </div>
+          </article>
 
-          <div class="relative h-80 sm:h-96 w-full my-4 flex items-center justify-center">
-            <canvas id="chart-radar"></canvas>
-          </div>
-
-          <div class="text-xs text-slate-400 text-center bg-slate-950 p-3 rounded-xl border border-slate-800">
-            <i class="fa-solid fa-lightbulb text-amber-400 mr-1"></i>
-            A sobreposição equilibrada mostra que nenhuma oportunidade é perdida no ciclo de vendas.
-          </div>
-        </div>
-
-        <!-- Synergy Pillars Breakdown -->
-        <div class="lg:col-span-5 flex flex-col gap-4">
-          
-          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex items-start gap-3 hover:border-brand-500/50 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-brand-600/20 border border-brand-500/30 text-brand-400 flex items-center justify-center font-bold text-lg flex-shrink-0">
-              <i class="fa-solid fa-bolt"></i>
+          <article class="benefit-card reveal">
+            <div class="benefit-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.2-1.1.7l-1.2 2.6L9 13l-2.5 2.5-2.5-.5-1 1 3 1.5 1.5 3 1-1-.5-2.5L11 15l3.5 6.5 2.6-1.2c.5-.2.8-.6.7-1.1z"/>
+              </svg>
             </div>
-            <div>
-              <div class="flex items-center justify-between">
-                <h4 class="font-bold text-slate-200">João • Agilidade Extrema</h4>
-                <span class="text-xs font-bold text-brand-400">Top Propostas</span>
-              </div>
-              <p class="text-xs text-slate-400 mt-0.5">Atua no pico de interesse do lead (1,3m mediana) e converte em 122 propostas diretas.</p>
-            </div>
-          </div>
-
-          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex items-start gap-3 hover:border-amber-500/50 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-amber-600/20 border border-amber-500/30 text-amber-400 flex items-center justify-center font-bold text-lg flex-shrink-0">
-              <i class="fa-solid fa-moon"></i>
-            </div>
-            <div>
-              <div class="flex items-center justify-between">
-                <h4 class="font-bold text-slate-200">Arthur • Disponibilidade</h4>
-                <span class="text-xs font-bold text-amber-400">Top Visitas</span>
-              </div>
-              <p class="text-xs text-slate-400 mt-0.5">Cobre fins de semana e noites (1.876 msgs), engajando por 9 dias até 19 visitas presenciais.</p>
-            </div>
-          </div>
-
-          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex items-start gap-3 hover:border-emerald-500/50 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-emerald-600/20 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-bold text-lg flex-shrink-0">
-              <i class="fa-solid fa-bullseye"></i>
-            </div>
-            <div>
-              <div class="flex items-center justify-between">
-                <h4 class="font-bold text-slate-200">Murilo • Persistência</h4>
-                <span class="text-xs font-bold text-emerald-400">Top Fechamentos</span>
-              </div>
-              <p class="text-xs text-slate-400 mt-0.5">Retoma clientes 2,5x em média e domina cartório, Caixa e entrega de chaves com menor perda.</p>
-            </div>
-          </div>
-
-          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex items-start gap-3 hover:border-purple-500/50 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-purple-600/20 border border-purple-500/30 text-purple-400 flex items-center justify-center font-bold text-lg flex-shrink-0">
-              <i class="fa-solid fa-layer-group"></i>
-            </div>
-            <div>
-              <div class="flex items-center justify-between">
-                <h4 class="font-bold text-slate-200">Izabel • Gestão de Carteira</h4>
-                <span class="text-xs font-bold text-purple-400">Top Agendamentos</span>
-              </div>
-              <p class="text-xs text-slate-400 mt-0.5">Processa 769 clientes e lidera agendamentos de visita (51) e volume de propostas (103).</p>
-            </div>
-          </div>
-
-          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex items-start gap-3 hover:border-cyan-500/50 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-cyan-600/20 border border-cyan-500/30 text-cyan-400 flex items-center justify-center font-bold text-lg flex-shrink-0">
-              <i class="fa-solid fa-filter-circle-xmark"></i>
-            </div>
-            <div>
-              <div class="flex items-center justify-between">
-                <h4 class="font-bold text-slate-200">Nívea • Desperdício Zero</h4>
-                <span class="text-xs font-bold text-cyan-400">Top Prontidão</span>
-              </div>
-              <p class="text-xs text-slate-400 mt-0.5">Garante menos de 1% de perda na recepção, respondendo em 20 min com máxima retenção.</p>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
-      <!-- Simulator Interactive Feature -->
-      <div class="bg-gradient-to-r from-slate-900 via-indigo-950/40 to-slate-900 border border-indigo-500/30 rounded-3xl p-6 sm:p-8 mt-4">
-        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div class="max-w-xl">
-            <span class="text-xs font-bold text-indigo-400 uppercase tracking-widest">Ferramenta de Inteligência Comercial</span>
-            <h3 class="font-display font-extrabold text-2xl text-white mt-1">Simulador de Encaminhamento de Lead</h3>
-            <p class="text-sm text-slate-300 mt-2">
-              Selecione o perfil do cliente e descubra qual corretor possui o superpoder exato para maximizar a conversão.
+            <h3>Acesso rápido ao aeroporto</h3>
+            <p>
+              A cerca de 40 a 50 minutos do Aeroporto Internacional de Fortaleza (em trânsito normal), Porto das Dunas facilita escapadas de fim de semana saindo de São Paulo, Rio, Brasília, Minas e do Sul.
             </p>
-          </div>
+          </article>
 
-          <div class="w-full md:w-auto flex flex-col sm:flex-row items-center gap-3">
-            <select id="sim-scenario" onchange="runLeadSimulation()" class="bg-slate-950 border border-slate-700 text-slate-100 rounded-xl px-4 py-3 text-sm font-semibold focus:ring-2 focus:ring-indigo-500 outline-none w-full sm:w-64">
-              <option value="joao">Lead Urgente / Quer Proposta Hoje</option>
-              <option value="arthur">Lead Fora do Horário / Fim de Semana</option>
-              <option value="murilo">Lead Esfriado / Etapa Final / Financiamento</option>
-              <option value="izabel">Lote de Leads / Recepção em Massa</option>
-              <option value="nivea">Lead Novo / Proteção de Desperdício</option>
-            </select>
-            <button onclick="runLeadSimulation()" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-6 py-3 rounded-xl transition-all shadow-lg shadow-indigo-600/30">
-              Simular Match
-            </button>
-          </div>
-        </div>
+          <article class="benefit-card highlight reveal">
+            <div class="benefit-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12h20"/>
+                <path d="M4 12v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/>
+                <path d="M7 12V7a5 5 0 0 1 10 0v5"/>
+              </svg>
+            </div>
+            <h3>Infraestrutura do Beach Park</h3>
+            <p>
+              Porto das Dunas abriga o Aqua Park (2º melhor parque aquático do mundo no TripAdvisor), o Parque Arvorar, a Vila Azul do Mar, a montanha-russa aquática Surreal e o novo Ohana Beach Park Resort, inaugurado em setembro de 2026.
+            </p>
+          </article>
 
-        <div id="sim-result" class="mt-6 p-4 bg-slate-950/80 border border-slate-800 rounded-2xl flex items-center gap-4 text-sm">
-          <!-- Dynamically populated simulation output -->
+          <article class="benefit-card reveal">
+            <div class="benefit-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                <polyline points="17 6 23 6 23 12"/>
+              </svg>
+            </div>
+            <h3>Forte demanda de temporada</h3>
+            <p>
+              A combinação de férias escolares em julho, dezembro e janeiro com turismo de família e eventos corporativos impulsiona a procura por imóveis de alto padrão para locação por temporada o ano todo.
+            </p>
+          </article>
+
+          <article class="benefit-card reveal">
+            <div class="benefit-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+                <path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+                <path d="M12 3v6"/>
+                <path d="M12 3l6 4"/>
+              </svg>
+            </div>
+            <h3>Estilo de vida náutico e lazer</h3>
+            <p>
+              A poucos metros de praias abertas com brisa constante, esportes náuticos, beach clubs, restaurantes de frutos do mar e condomínios fechados com lazer estilo resort e segurança 24h.
+            </p>
+          </article>
+
+          <article class="benefit-card reveal">
+            <div class="benefit-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <polyline points="9 12 11 14 15 10"/>
+              </svg>
+            </div>
+            <h3>Patrimônio sólido no Nordeste</h3>
+            <p>
+              O ciclo recente de investimentos privados no complexo e no entorno reforça a infraestrutura urbana e consolida Porto das Dunas como uma das escolhas mais seguras para segunda residência ou diversificação patrimonial.
+            </p>
+          </article>
         </div>
       </div>
-
     </section>
 
+    <!-- =====================================================================
+         3. VITRINE DE EMPREENDIMENTOS (PORTFÓLIO CLICÁVEL)
+         ===================================================================== -->
+    <section class="section" id="empreendimentos">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Portfólio Selecionado</span>
+          <h2 class="section-title">Empreendimentos no Litoral do Ceará</h2>
+          <p class="section-subtitle">
+            Curadoria com opções frente mar, na planta e prontas para morar em Porto das Dunas e Aquiraz. Clique em qualquer imóvel para abrir fotos, diferenciais e atendimento direto.
+          </p>
+        </div>
+
+        <!-- Filtros interativos por status -->
+        <div class="filter-bar reveal" role="tablist" aria-label="Filtrar empreendimentos por status">
+          <button class="filter-btn active" data-filter="todos" role="tab" aria-selected="true">Todos</button>
+          <button class="filter-btn" data-filter="Lançamento" role="tab" aria-selected="false">Lançamento</button>
+          <button class="filter-btn" data-filter="Pronto para Morar" role="tab" aria-selected="false">Pronto para Morar</button>
+          <button class="filter-btn" data-filter="Na Planta" role="tab" aria-selected="false">Na Planta</button>
+        </div>
+
+        <!-- Grid preenchido dinamicamente pelo array EMPREENDIMENTOS no JavaScript -->
+        <div class="portfolio-grid" id="portfolioGrid"></div>
+
+        <p class="portfolio-note">
+          * Empreendimentos, metragens e imagens exibidos acima são exemplos demonstrativos e podem ser atualizados facilmente no código (variável <code>EMPREENDIMENTOS</code>).
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. SOBRE A CP NACIONAL
+         ===================================================================== -->
+    <section class="section section-sand" id="sobre" style="background: var(--white); border-top: 1px solid var(--border);">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-visual reveal">
+            <div class="about-image-frame">
+              <!-- TROCAR FOTO INSTITUCIONAL AQUI -->
+              <img
+                src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=80"
+                alt="Área de lazer estilo resort frente mar no litoral"
+                loading="lazy"
+              />
+            </div>
+            <div class="about-floating-card">
+              <strong>Atendimento Nacional</strong>
+              <span>Consultoria especializada para compradores de todos os estados do Brasil.</span>
+            </div>
+          </div>
+
+          <div class="about-text reveal">
+            <span class="eyebrow">Sobre a CP Nacional</span>
+            <h2 class="section-title">Segurança jurídica e proximidade real para quem compra à distância</h2>
+            <p>
+              A <strong>CP Nacional</strong> é a frente da <strong>Ciro Paiva Imobiliária</strong> dedicada exclusivamente a conectar famílias e investidores de fora do Ceará às melhores oportunidades imobiliárias de Porto das Dunas, Aquiraz e eixos nobres do litoral cearense.
+            </p>
+            <p>
+              Sabemos que adquirir um imóvel em outro estado exige confiança absoluta. Por isso, estruturamos uma jornada transparente: desde a análise documental completa e visitas ao vivo por vídeo-chamada até o acompanhamento da assinatura digital e da entrega das chaves.
+            </p>
+
+            <div class="pillars-grid">
+              <div class="pillar-item">
+                <div class="pillar-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <polyline points="9 15 11 17 15 13"/>
+                  </svg>
+                </div>
+                <div>
+                  <h4>Due diligence jurídica</h4>
+                  <p>Verificação de matrícula, incorporação, certidões e contratos.</p>
+                </div>
+              </div>
+
+              <div class="pillar-item">
+                <div class="pillar-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polygon points="23 7 16 12 23 17 23 7"/>
+                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                  </svg>
+                </div>
+                <div>
+                  <h4>Tour virtual ao vivo</h4>
+                  <p>Conheça a vista, a rua e a evolução da obra direto do seu celular.</p>
+                </div>
+              </div>
+
+              <div class="pillar-item">
+                <div class="pillar-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </div>
+                <div>
+                  <h4>Domínio local</h4>
+                  <p>Curadoria focada em micro-localizações consolidadas em Aquiraz.</p>
+                </div>
+              </div>
+
+              <div class="pillar-item">
+                <div class="pillar-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </div>
+                <div>
+                  <h4>Pós-venda consultivo</h4>
+                  <p>Suporte na vistoria, escritura e apoio para quem deseja locar.</p>
+                </div>
+              </div>
+            </div>
+
+            <a href="#contato" class="btn btn-navy">
+              Agendar Consultoria Online
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. FORMULÁRIO DE CAPTAÇÃO DE LEADS (CLIENTES DE OUTROS ESTADOS)
+         ===================================================================== -->
+    <section class="section section-navy" id="contato">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <span class="eyebrow eyebrow-gold">Atendimento Exclusivo</span>
+            <h2>Receba a seleção ideal para o seu perfil em minutos</h2>
+            <p>
+              Preencha seus dados e um corretor especialista da CP Nacional entrará em contato com books atualizados, tabelas e projeções de região personalizadas para quem compra de outro estado.
+            </p>
+
+            <div class="process-steps">
+              <div class="step-item">
+                <div class="step-num">1</div>
+                <div>
+                  <h4>Diagnóstico rápido pelo WhatsApp</h4>
+                  <p>Entendemos se o foco é moradia, segunda casa ou rentabilização por temporada.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">2</div>
+                <div>
+                  <h4>Curadoria com vídeos e plantas</h4>
+                  <p>Enviamos até 3 opções aderentes ao seu objetivo e orçamento, sem excesso de ofertas.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">3</div>
+                <div>
+                  <h4>Visita guiada ou reserva digital</h4>
+                  <p>Apresentação ao vivo ou agendamento de recepção quando estiver em Fortaleza.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lead-card reveal">
+            <form id="leadForm" novalidate>
+              <h3>Solicitar atendimento personalizado</h3>
+              <p>Resposta rápida em horário comercial direto de Fortaleza e Aquiraz.</p>
+
+              <div class="form-group">
+                <label for="leadNome">Nome completo *</label>
+                <input
+                  type="text"
+                  id="leadNome"
+                  name="nome"
+                  class="form-control"
+                  placeholder="Ex.: Mariana Almeida"
+                  required
+                />
+                <span class="form-error" id="errNome">Informe seu nome completo.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="leadWhatsapp">WhatsApp (com DDD) *</label>
+                <input
+                  type="tel"
+                  id="leadWhatsapp"
+                  name="whatsapp"
+                  class="form-control"
+                  placeholder="(11) 99999-9999"
+                  maxlength="15"
+                  required
+                />
+                <span class="form-error" id="errWhatsapp">Informe um número de WhatsApp válido com DDD.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="leadEstado">Estado de origem *</label>
+                <select id="leadEstado" name="estado" class="form-control" required>
+                  <option value="">Selecione seu estado</option>
+                  <option value="AC">Acre (AC)</option>
+                  <option value="AL">Alagoas (AL)</option>
+                  <option value="AP">Amapá (AP)</option>
+                  <option value="AM">Amazonas (AM)</option>
+                  <option value="BA">Bahia (BA)</option>
+                  <option value="CE">Ceará (CE)</option>
+                  <option value="DF">Distrito Federal (DF)</option>
+                  <option value="ES">Espírito Santo (ES)</option>
+                  <option value="GO">Goiás (GO)</option>
+                  <option value="MA">Maranhão (MA)</option>
+                  <option value="MT">Mato Grosso (MT)</option>
+                  <option value="MS">Mato Grosso do Sul (MS)</option>
+                  <option value="MG">Minas Gerais (MG)</option>
+                  <option value="PA">Pará (PA)</option>
+                  <option value="PB">Paraíba (PB)</option>
+                  <option value="PR">Paraná (PR)</option>
+                  <option value="PE">Pernambuco (PE)</option>
+                  <option value="PI">Piauí (PI)</option>
+                  <option value="RJ">Rio de Janeiro (RJ)</option>
+                  <option value="RN">Rio Grande do Norte (RN)</option>
+                  <option value="RS">Rio Grande do Sul (RS)</option>
+                  <option value="RO">Rondônia (RO)</option>
+                  <option value="RR">Roraima (RR)</option>
+                  <option value="SC">Santa Catarina (SC)</option>
+                  <option value="SP">São Paulo (SP)</option>
+                  <option value="SE">Sergipe (SE)</option>
+                  <option value="TO">Tocantins (TO)</option>
+                </select>
+                <span class="form-error" id="errEstado">Selecione o seu estado.</span>
+              </div>
+
+              <div class="form-group">
+                <label>Principal interesse *</label>
+                <div class="interest-options">
+                  <label class="interest-option">
+                    <input type="radio" name="interesse" value="Investimento" checked />
+                    <span>Investimento</span>
+                  </label>
+                  <label class="interest-option">
+                    <input type="radio" name="interesse" value="Moradia" />
+                    <span>Moradia / Veraneio</span>
+                  </label>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-gold lead-submit">
+                Receber Atendimento Exclusivo
+              </button>
+              <p class="form-privacy">
+                Seus dados estão protegidos e serão usados exclusivamente para contato imobiliário pela CP Nacional.
+              </p>
+            </form>
+
+            <!-- Estado de sucesso após envio -->
+            <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+              <div class="success-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <h4>Solicitação recebida com sucesso!</h4>
+              <p id="successMessage"></p>
+              <a href="#" id="successWhatsappBtn" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
+                Iniciar conversa agora no WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- ================= TELEPROMPTER / SCRIPT PANEL (SLIDE-OVER) ================= -->
-  <aside id="script-panel" class="no-print fixed inset-y-0 right-0 w-full sm:w-96 bg-slate-900/95 border-l border-slate-800 z-50 shadow-2xl backdrop-blur-xl transform translate-x-full transition-transform duration-300 flex flex-col justify-between">
-    
-    <!-- Script Header -->
-    <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/80">
-      <div class="flex items-center gap-2">
-        <i class="fa-solid fa-scroll text-brand-400"></i>
-        <h3 class="font-display font-bold text-slate-100 text-sm">Script do Apresentador</h3>
+  <!-- =====================================================================
+       RODAPÉ COMPLETO EM AZUL-MARINHO
+       ===================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#inicio" class="brand">
+            <svg class="brand-icon" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g fill="#FFE100">
+                <path d="M46 12 L52 10 L62 43 L56 45 L51 28 C37 31 28 43 30 58 C32 72 44 82 58 80 L59 86 C35 90 14 77 11 55 C8 34 22 18 46 12 Z"/>
+                <path d="M12 28 C21 20 33 15 47 13 L48 25 C30 28 20 42 22 60 C23 70 28 78 35 83 C21 82 12 72 11 56 C10 46 10 35 12 28 Z"/>
+                <path d="M61 12 L68 10 L87 77 L80 79 Z"/>
+                <path d="M62 12 C88 4 112 10 112 31 C112 49 95 60 76 62 L73 50 C88 47 97 39 97 29 C97 19 85 13 62 12 Z"/>
+              </g>
+            </svg>
+            <div class="brand-text">
+              <span class="brand-title">CP Nacional</span>
+              <span class="brand-sub">Ciro Paiva Imobiliária</span>
+            </div>
+          </a>
+          <p>
+            Especialistas em imóveis de luxo, veraneio e investimento no litoral do Ceará, com foco em Porto das Dunas (Aquiraz) e região do Beach Park.
+          </p>
+          <!-- CRECI FICTÍCIO — substitua pelo registro oficial da imobiliária -->
+          <span class="creci-badge">CRECI-CE 00000-J (Fictício)</span>
+        </div>
+
+        <div>
+          <h4>Navegação</h4>
+          <ul class="footer-links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#regiao">Por que o Ceará?</a></li>
+            <li><a href="#empreendimentos">Empreendimentos</a></li>
+            <li><a href="#sobre">Sobre a CP Nacional</a></li>
+            <li><a href="#contato">Atendimento</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contato</h4>
+          <div class="footer-contact-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>(85) 99999-0000</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <span>contato@cpnacional.com.br</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>Porto das Dunas, Aquiraz — CE<br/>Atendimento a todo o Brasil</span>
+          </div>
+        </div>
+
+        <div>
+          <h4>Redes Sociais</h4>
+          <p style="font-size: 0.85rem; color: rgba(255,255,255,0.7);">
+            Acompanhe lançamentos, tours em vídeo e oportunidades exclusivas no litoral cearense.
+          </p>
+          <div class="social-list">
+            <!-- TROCAR LINKS DAS REDES SOCIAIS AQUI -->
+            <a href="https://instagram.com" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram CP Nacional">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+            <a href="https://youtube.com" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="YouTube CP Nacional">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
+              </svg>
+            </a>
+            <a href="https://linkedin.com" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn CP Nacional">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+          </div>
+        </div>
       </div>
-      <div class="flex items-center gap-2">
-        <button onclick="changeScriptFontSize(-1)" class="p-1 px-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs" title="Diminuir fonte">A-</button>
-        <button onclick="changeScriptFontSize(1)" class="p-1 px-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs" title="Aumentar fonte">A+</button>
-        <button onclick="toggleScriptPanel()" class="p-1.5 text-slate-400 hover:text-white rounded-lg">
-          <i class="fa-solid fa-xmark text-lg"></i>
-        </button>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 CP Nacional — Ciro Paiva Imobiliária. Todos os direitos reservados.</span>
+        <span>Imagens e contatos de demonstração — substitua pelos dados oficiais antes da publicação.</span>
       </div>
     </div>
+  </footer>
 
-    <!-- Script Scrollable Content Area -->
-    <div id="script-content-body" class="p-5 flex-1 overflow-y-auto space-y-4 text-slate-300 leading-relaxed text-sm font-sans">
-      <!-- Injected per current slide -->
+  <!-- =====================================================================
+       MODAL DETALHADO DO EMPREENDIMENTO
+       ===================================================================== -->
+  <div class="modal-backdrop" id="propertyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <button class="modal-close" id="modalClose" aria-label="Fechar detalhes">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <div class="modal-gallery">
+        <div class="modal-main-image-wrap">
+          <img src="" alt="" class="modal-main-image" id="modalMainImage" />
+          <button class="gallery-nav gallery-prev" id="galleryPrev" aria-label="Foto anterior">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <button class="gallery-nav gallery-next" id="galleryNext" aria-label="Próxima foto">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-thumbs" id="modalThumbs"></div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-top-meta">
+          <span class="status-badge" id="modalStatus"></span>
+          <span class="eyebrow" style="margin: 0;" id="modalCategory"></span>
+        </div>
+
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <div class="modal-location">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span id="modalLocation"></span>
+        </div>
+
+        <div class="modal-specs-grid">
+          <div class="modal-spec-box">
+            <span>Metragem</span>
+            <strong id="modalArea"></strong>
+          </div>
+          <div class="modal-spec-box">
+            <span>Tipologia</span>
+            <strong id="modalSuites"></strong>
+          </div>
+          <div class="modal-spec-box">
+            <span>Vagas</span>
+            <strong id="modalVagas"></strong>
+          </div>
+          <div class="modal-spec-box">
+            <span>Previsão / Status</span>
+            <strong id="modalEntrega"></strong>
+          </div>
+        </div>
+
+        <p class="modal-description" id="modalDescription"></p>
+
+        <h4 class="modal-features-title">Diferenciais do empreendimento</h4>
+        <ul class="modal-features" id="modalFeatures"></ul>
+
+        <div class="modal-ctas">
+          <a href="#" id="modalWhatsappBtn" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.78 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/>
+            </svg>
+            Falar com corretor sobre este imóvel
+          </a>
+          <a href="#" id="modalExternalBtn" class="btn btn-navy" target="_blank" rel="noopener noreferrer" style="display: none;">
+            Ver página oficial / PDF
+          </a>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <!-- Script Footer Controls -->
-    <div class="p-4 border-t border-slate-800 bg-slate-950/80 text-xs text-slate-400 flex items-center justify-between">
-      <span id="script-slide-tag" class="font-bold text-brand-400">Slide 1 de 7</span>
-      <span class="text-[11px] text-slate-500">Sincronizado automaticamente</span>
-    </div>
-  </aside>
+  <!-- =====================================================================
+       BOTÃO FLUTUANTE DO WHATSAPP (CANTO INFERIOR DIREITO)
+       ===================================================================== -->
+  <a href="#" class="whatsapp-float js-whatsapp-link" target="_blank" rel="noopener noreferrer" aria-label="Falar com a CP Nacional pelo WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.78 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/>
+    </svg>
+    <span class="whatsapp-float-label">Fale com um corretor</span>
+  </a>
 
-  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <!-- =====================================================================
+       JAVASCRIPT — INTERATIVIDADE, DADOS, MODAL, FILTROS E CAPTAÇÃO
+       ===================================================================== -->
   <script>
-    // DATA SOURCE (STRICT UNTOUCHED METRICS)
-    const presentationData = [
+    /* =====================================================================
+       CONFIGURAÇÃO CENTRAL (EDITE APENAS AQUI PARA PERSONALIZAR CONTATOS)
+       ===================================================================== */
+    const CONFIG = {
+      // Número no formato internacional: 55 + DDD + número (somente dígitos)
+      whatsappNumero: "5585999990000",
+      // Mensagem padrão dos botões gerais de WhatsApp
+      whatsappMensagemPadrao: "Olá! Vim pelo site da CP Nacional e gostaria de informações sobre imóveis em Porto das Dunas / Aquiraz (região do Beach Park).",
+      // Opcional: cole a URL de um webhook (Formspree, Make, n8n, RD Station etc.) para receber os leads por POST JSON
+      webhookFormulario: ""
+    };
+
+    /* =====================================================================
+       PORTFÓLIO DE EMPREENDIMENTOS (FICTÍCIOS — SUBSTITUA PELOS REAIS)
+       Para adicionar um link externo ou PDF, preencha o campo `externalUrl`.
+       ===================================================================== */
+    const EMPREENDIMENTOS = [
       {
-        id: 1,
-        title: "Alta Performance no Atendimento Imobiliário",
-        subtitle: "Análise de Desempenho, Métricas de Atendimento e Forças do Time",
-        type: "cover",
-        script: `Sejam bem-vindos. Hoje não estamos aqui apenas para analisar números e tabelas de atendimento. Estamos aqui para compreender como a nossa inteligência comercial se traduz no dia a dia. Cada dado que veremos representa clientes reais, oportunidades aproveitadas e, acima de tudo, o valor único que cada profissional traz para esta mesa. Vamos analisar o desempenho da nossa equipe a partir das métricas brutas, identificando o 'superpoder' de cada um e enxergando como a união dessas competências constrói uma operação imobiliária verdadeiramente indestrutível.`
+        id: "residence-porto-das-dunas",
+        nome: "Residence Porto das Dunas",
+        status: "Lançamento",
+        badgeClass: "badge-lancamento",
+        destaque: "Pé na areia",
+        categoria: "Apartamento Resort",
+        localizacao: "Av. dos Golfinhos, Porto das Dunas • Aquiraz/CE",
+        resumo: "Apartamentos de alto padrão com varanda gourmet frente mar e estrutura completa de lazer a poucos minutos do Beach Park.",
+        area: "88 a 142 m²",
+        suites: "2 a 3 suítes",
+        vagas: "2 vagas",
+        entrega: "Lançamento",
+        precoInfo: "Sob consulta",
+        fotos: [
+          "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"
+        ],
+        descricao: "Um projeto concebido para unir o conforto de uma residência de alto padrão à experiência de um resort internacional pé na areia. Ideal tanto para reunir a família quanto para explorar a alta procura por locação de temporada na região de Porto das Dunas.",
+        diferenciais: [
+          "Acesso direto à faixa de areia",
+          "Complexo aquático com piscina borda infinita",
+          "Espaço gourmet e lounge ao pôr do sol",
+          "Quadras de beach tennis e academia panorâmica",
+          "Brinquedoteca e recreação infantil",
+          "Portaria blindada e segurança 24 horas"
+        ],
+        externalUrl: ""
       },
       {
-        id: 2,
-        broker: "João",
-        power: "Agilidade Imbatível & Liderança em Propostas",
-        color: "brand",
-        metrics: {
-          medianResponse: "1,3 min",
-          under15m: "75%",
-          noResponseRate: "3,3%",
-          proposals: "122 propostas",
-          proposalRatio: "20% das conversas"
-        },
-        script: `Iniciamos a nossa análise individual pelo João, que sintetiza o conceito de <span class="script-highlight">agilidade comercial</span>. No mercado imobiliário moderno, a velocidade do primeiro contato define quem fica com o cliente, e o João opera em nível de excelência: tempo mediano de resposta de apenas <span class="script-highlight">1,3 minuto</span>, com três quartos das mensagens respondidas em até 15 minutos. Mas a velocidade dele não é apenas reativa; é resolutiva. Ele tem a <span class="script-highlight">menor taxa de abandono do setor — apenas 3,3%</span> — e lidera a equipe de forma isolada em avanço de funil, com <span class="script-highlight">122 propostas geradas (20% de todas as suas conversas)</span>. O superpoder do João é capturar o lead no pico do interesse e conduzi-lo imediatamente à mesa de negociação.`
+        id: "aquiraz-beach-front",
+        nome: "Aquiraz Beach Front",
+        status: "Pronto para Morar",
+        badgeClass: "badge-pronto",
+        destaque: "400m do Beach Park",
+        categoria: "Apartamento Alto Padrão",
+        localizacao: "Orla de Porto das Dunas • Aquiraz/CE",
+        resumo: "Unidades prontas com vista definitiva para o mar, acabamento premium e localização estratégica ao lado do polo turístico.",
+        area: "112 a 186 m²",
+        suites: "3 a 4 suítes",
+        vagas: "2 a 3 vagas",
+        entrega: "Pronto para morar",
+        precoInfo: "Sob consulta",
+        fotos: [
+          "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80"
+        ],
+        descricao: "Pronto para receber sua família já nas próximas férias ou iniciar operação em temporada imediatamente. Conta com plantas amplas e ventiladas que aproveitam a brisa constante do litoral leste cearense e vista panorâmica do oceano.",
+        diferenciais: [
+          "Vista livre e definitiva para o mar",
+          "Piscina adulto climatizada e deck molhado",
+          "Apoio de bar e restaurante interno no condomínio",
+          "Localização a 400m do complexo Beach Park",
+          "Fechaduras digitais e automação básica",
+          "Gerador para áreas comuns e elevadores"
+        ],
+        externalUrl: ""
       },
       {
-        id: 3,
-        broker: "Arthur",
-        power: "Disponibilidade Estendida & Liderança em Visitas",
-        color: "amber",
-        metrics: {
-          offHoursMsgs: "1.876 mensagens",
-          offHoursSpeed: "73% em < 1h",
-          activeDays: "9 dias em média",
-          benchmarkDays: "vs 2 a 3 dias setor",
-          visits: "19 visitas realizadas"
-        },
-        script: `O Arthur representa a força do engajamento e do relacionamento de alta intensidade. Enquanto a maioria do mercado desacelera nos horários alternativos, o Arthur é quem mais atende à noite e nos fins de semana, acumulando <span class="script-highlight">1.876 mensagens</span> nesse período e mantendo <span class="script-highlight">73% de taxa de resposta em até uma hora</span>. Além disso, ele tem a capacidade de cultivar a relação com o cliente: mantém cada oportunidade ativa por uma <span class="script-highlight">média de 9 dias</span> — três vezes mais do que o padrão da equipe. E qual é o resultado direto dessa presença constante e desse aprofundamento comercial? O <span class="script-highlight">maior número de visitas presenciais realizadas no setor: 19 visitas</span>. O Arthur prova que estar disponível no momento do cliente converte intenção em presença no imóvel.`
+        id: "villas-do-sol",
+        nome: "Villas do Sol Residence",
+        status: "Na Planta",
+        badgeClass: "badge-planta",
+        destaque: "Condomínio de Casas",
+        categoria: "Casas / Villas Privativas",
+        localizacao: "Corredor Turístico Porto das Dunas • Aquiraz/CE",
+        resumo: "Villas duplex contemporâneas com piscina privativa, jardim tropical e condições facilitadas durante o período de obras.",
+        area: "165 a 240 m²",
+        suites: "3 a 4 suítes",
+        vagas: "3 vagas",
+        entrega: "Em obras",
+        precoInfo: "Condições na planta",
+        fotos: [
+          "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+        ],
+        descricao: "Para quem busca privacidade de casa de praia sem abrir mão da segurança de um condomínio fechado. Cada villa combina arquitetura solar em madeira, pedra e vidro, pé-direito duplo e área externa voltada para o lazer.",
+        diferenciais: [
+          "Piscina e deck privativos em todas as unidades",
+          "Arquitetura ventilada com iluminação natural",
+          "Clubhouse exclusivo com sauna e spa",
+          "Energia solar nas áreas comuns",
+          "Fluxo de pagamento direto durante a obra",
+          "Baixa densidade construtiva e muito verde"
+        ],
+        externalUrl: ""
       },
       {
-        id: 4,
-        broker: "Murilo",
-        power: "Persistência Estratégica & Blindagem de Carteira",
-        color: "emerald",
-        metrics: {
-          reactivations: "2,5x por cliente",
-          benchmarkReactivation: "o dobro do Arthur / >dobro demais",
-          visitsConversations: "39 conversas em visita",
-          closingStages: "Cartório, Escritura, Caixa, Chaves",
-          lostDeals: "Apenas 19 saídas"
-        },
-        script: `A análise do Murilo revela a importância da persistência e do acompanhamento de ponta a ponta. No funil imobiliário, muitos leads esfriam por falta de reconexão. O Murilo retoma cada cliente em <span class="script-highlight">média 2,5 vezes — mais do que o dobro dos demais corretores</span>. Essa disciplina se reflete na qualidade: levou <span class="script-highlight">39 conversas até a etapa de visita</span> e domina a fase de fechamento, estando presente em mais aprovações de crédito na Caixa, escrituras e entregas de chaves do que qualquer outro. Para completar, ele é quem menos perde oportunidades: teve <span class="script-highlight">apenas 19 saídas (sumiu ou perdido)</span>. O superpoder do Murilo é a gestão de funil até o último centímetro: ele não deixa nenhum negócio escapar no meio do caminho.`
+        id: "turquesa-golf-beach",
+        nome: "Turquesa Golf & Beach",
+        status: "Pronto para Morar",
+        badgeClass: "badge-pronto",
+        destaque: "Natureza & Mar",
+        categoria: "Condomínio Resort",
+        localizacao: "Região Prainha / Riviera • Aquiraz/CE",
+        resumo: "Refúgio reservado cercado por lagoas, dunas e mar aberto, perfeito para quem valoriza tranquilidade e contato com a natureza.",
+        area: "96 a 154 m²",
+        suites: "2 a 3 suítes",
+        vagas: "2 vagas",
+        entrega: "Pronto para morar",
+        precoInfo: "Sob consulta",
+        fotos: [
+          "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1200&q=80"
+        ],
+        descricao: "Integrado à paisagem preservada de Aquiraz, o empreendimento oferece atmosfera tranquila e exclusiva para descansar longe da agitação urbana, com fácil acesso tanto a Porto das Dunas quanto às praias do litoral leste.",
+        diferenciais: [
+          "Piscina estilo lagoa com ilhas de descanso",
+          "Trilhas privativas e áreas de contemplação",
+          "Clube de tênis e pista de caminhada",
+          "Espaço pet dedicado",
+          "Condomínio com controle de acesso biométrico",
+          "Ótima procura para férias prolongadas"
+        ],
+        externalUrl: ""
       },
       {
-        id: 5,
-        broker: "Izabel",
-        power: "Alta Capacidade de Gestão & Excelência na Recepção",
-        color: "purple",
-        metrics: {
-          totalClients: "769 clientes",
-          newClients: "691 novos no período",
-          scheduledVisits: "51 agendadas (Maior)",
-          proposals: "103 propostas",
-          receptionRetention: "98,5% chamados (só 6 de 408 não chamados)",
-          firstContactSpeed: "3,7 horas (mediana 218 conectados)"
-        },
-        script: `Quando olhamos para a Izabel, vemos a combinação entre alta capacidade de processamento de volume e eficiência no atendimento de entrada. Ela gerencia a maior carteira do time: <span class="script-highlight">769 clientes totais (691 novos)</span>. Mesmo administrando esse volume expressivo, a Izabel bateu o recorde do setor com <span class="script-highlight">51 visitas agendadas</span> e gerou impressionantes <span class="script-highlight">103 propostas</span>. Outro ponto fundamental: ao receber 408 leads da recepção, ela deu retorno comprovado a 98,5% deles — <span class="script-highlight">apenas 6 nunca foram chamados</span> —, conectando o primeiro contato com a mediana de 3,7 horas. O superpoder da Izabel é transformar volume de entrada em agendamentos e propostas concretas sem perder o controle da carteira.`
+        id: "brisa-do-mar-suites",
+        nome: "Brisa do Mar Suites & Spa",
+        status: "Lançamento",
+        badgeClass: "badge-lancamento",
+        destaque: "Perfil Investidor",
+        categoria: "Compactos de Luxo",
+        localizacao: "Av. Litorânea, Porto das Dunas • Aquiraz/CE",
+        resumo: "Suítes compactas de alto padrão projetadas para máxima praticidade, gestão simplificada e alta liquidez em locações curtas.",
+        area: "46 a 74 m²",
+        suites: "1 a 2 suítes",
+        vagas: "1 vaga",
+        entrega: "Lançamento",
+        precoInfo: "Sob consulta",
+        fotos: [
+          "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80"
+        ],
+        descricao: "Desenhado sob medida para investidores de outros estados que buscam ingresso estratégico no mercado imobiliário de Porto das Dunas. Conta com conceito de hotelaria residencial, áreas compartilhadas completas e design assinado.",
+        diferenciais: [
+          "Coworking vista mar (ideal para nômades digitais)",
+          "Rooftop bar com piscina aquecida",
+          "Lavanderia compartilhada e minimercado 24h",
+          "Preparação para gestão profissional de temporada",
+          "Lobby com recepção estilo boutique hotel",
+          "Infraestrutura para carregador de veículo elétrico"
+        ],
+        externalUrl: ""
       },
       {
-        id: 6,
-        broker: "Nívea",
-        power: "Desperdício Zero & Prontidão de Entrada",
-        color: "cyan",
-        metrics: {
-          receptionLeads: "252 recebidos",
-          neverCalled: "Apenas 2 não chamados (<1%)",
-          medianResponse: "20 minutos",
-          unansweredMsgs: "14% sem retorno (melhor retenção)"
-        },
-        script: `No marketing imobiliário, todo lead gerado representa um investimento da empresa. A Nívea é a guardiã do investimento no topo do funil. Com 252 leads recebidos, ela atingiu um índice extraordinário: <span class="script-highlight">menos de 1% ficou sem atendimento — apenas 2 leads em todo o período não foram chamados</span>. Além dessa taxa de desperdício praticamente zero, a Nívea responde aos clientes em uma <span class="script-highlight">mediana ágil de 20 minutos</span> e mantém uma das menores taxas de mensagens sem retorno do time, na casa dos <span class="script-highlight">14%</span>. O superpoder da Nívea é a eficiência operacional e a disciplina: com ela, o lead gerado nunca é esquecido e o investimento é aproveitado ao máximo.`
-      },
-      {
-        id: 7,
-        title: "Conclusão & Sinergia do Time",
-        subtitle: "Como a soma dessas forças constrói uma operação imobiliária indestrutível",
-        type: "conclusion",
-        script: `Para concluir nossa análise, percebam o padrão que se desenha. Não temos aqui cinco profissionais tentando fazer as coisas exatamente da mesma forma. Temos um ecossistema de alta performance. A Nívea garante desperdício zero no recebimento; a Izabel absorve o grande volume e qualifica em visitas e propostas; o João entra com a velocidade extrema que coloca o cliente em negociação; o Arthur garante o atendimento nos momentos em que o mercado descansa, criando laços e batendo recordes de visitas; e o Murilo entra com a persistência cirúrgica para que nenhum negócio se perca antes do cartório e da entrega das chaves. A união dessas inteligências individuais é o que torna nosso time imobiliário imbatível. Parabéns a todos!`
+        id: "farol-das-dunas-penthouse",
+        nome: "Farol das Dunas Penthouse",
+        status: "Pronto para Morar",
+        badgeClass: "badge-pronto",
+        destaque: "Cobertura Duplex",
+        categoria: "Edição Exclusiva",
+        localizacao: "Frente Mar, Porto das Dunas • Aquiraz/CE",
+        resumo: "Coberturas duplex únicas com terraço panorâmico, spa privativo e vista 180° para o mar e as dunas do Ceará.",
+        area: "210 a 320 m²",
+        suites: "4 suítes",
+        vagas: "3 a 4 vagas",
+        entrega: "Pronto para morar",
+        precoInfo: "Exclusivo sob consulta",
+        fotos: [
+          "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1200&q=80"
+        ],
+        descricao: "O ápice do morar na praia em Porto das Dunas. Com pouquíssimas unidades disponíveis, as coberturas duplex oferecem amplitude comparável à de uma mansão suspensa, com privacidade total e acabamento em pedras naturais.",
+        diferenciais: [
+          "Terraço duplex com jacuzzi e churrasqueira",
+          "Elevador privativo com hall social exclusivo",
+          "Suíte master com vista panorâmica do nascer do sol",
+          "Pé-direito duplo no living integrado",
+          "Beach club exclusivo para proprietários",
+          "Box privativo para equipamentos náuticos e pranchas"
+        ],
+        externalUrl: ""
       }
     ];
 
-    // STATE MANAGEMENT
-    let currentSlideIndex = 0;
-    let currentScriptFontSize = 14;
-    let conversionChartInstance = null;
-    let speedChartInstance = null;
-    let radarChartInstance = null;
-
-    // INIT ON DOM LOAD
-    window.addEventListener('DOMContentLoaded', () => {
-      renderSlide(currentSlideIndex);
-      setupKeyboardNavigation();
-      initCharts();
-      runLeadSimulation();
-    });
-
-    // VIEW SWITCHER
-    function switchView(viewName) {
-      document.getElementById('view-slides').classList.add('hidden');
-      document.getElementById('view-dashboard').classList.add('hidden');
-      document.getElementById('view-synergy').classList.add('hidden');
-
-      document.getElementById('tab-slides').className = "px-3 sm:px-4 py-2 rounded-lg flex items-center gap-2 transition-all text-slate-400 hover:text-white hover:bg-slate-900";
-      document.getElementById('tab-dashboard').className = "px-3 sm:px-4 py-2 rounded-lg flex items-center gap-2 transition-all text-slate-400 hover:text-white hover:bg-slate-900";
-      document.getElementById('tab-synergy').className = "px-3 sm:px-4 py-2 rounded-lg flex items-center gap-2 transition-all text-slate-400 hover:text-white hover:bg-slate-900";
-
-      if (viewName === 'slides') {
-        document.getElementById('view-slides').classList.remove('hidden');
-        document.getElementById('tab-slides').className = "px-3 sm:px-4 py-2 rounded-lg flex items-center gap-2 transition-all bg-brand-600 text-white font-semibold shadow-md";
-      } else if (viewName === 'dashboard') {
-        document.getElementById('view-dashboard').classList.remove('hidden');
-        document.getElementById('tab-dashboard').className = "px-3 sm:px-4 py-2 rounded-lg flex items-center gap-2 transition-all bg-brand-600 text-white font-semibold shadow-md";
-        setTimeout(() => {
-          if (conversionChartInstance) conversionChartInstance.update();
-          if (speedChartInstance) speedChartInstance.update();
-        }, 100);
-      } else if (viewName === 'synergy') {
-        document.getElementById('view-synergy').classList.remove('hidden');
-        document.getElementById('tab-synergy').className = "px-3 sm:px-4 py-2 rounded-lg flex items-center gap-2 transition-all bg-brand-600 text-white font-semibold shadow-md";
-        setTimeout(() => {
-          if (radarChartInstance) radarChartInstance.update();
-        }, 100);
-      }
+    /* Helper para gerar link do WhatsApp com texto codificado */
+    function buildWhatsAppUrl(mensagem) {
+      return `https://wa.me/${CONFIG.whatsappNumero}?text=${encodeURIComponent(mensagem)}`;
     }
 
-    // SLIDE RENDERER
-    function renderSlide(index) {
-      const data = presentationData[index];
-      const viewport = document.getElementById('slide-viewport');
-      
-      // Update header indicators
-      document.getElementById('slide-indicator-label').innerText = `Slide ${index + 1} de ${presentationData.length}`;
-      document.getElementById('slide-progress-bar').style.width = `${((index + 1) / presentationData.length) * 100}%`;
+    /* Configura links globais de WhatsApp */
+    document.querySelectorAll(".js-whatsapp-link").forEach((el) => {
+      el.href = buildWhatsAppUrl(CONFIG.whatsappMensagemPadrao);
+    });
 
-      // Update script panel
-      updateScriptPanel(data, index);
+    /* =====================================================================
+       MENU FIXO COM TRANSIÇÃO DE COR + MENU MOBILE
+       ===================================================================== */
+    const navbar = document.getElementById("navbar");
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
 
-      if (data.type === 'cover') {
-        viewport.innerHTML = `
-          <div class="flex-1 flex flex-col justify-center items-start max-w-3xl">
-            <span class="bg-brand-500/20 border border-brand-500/30 text-brand-400 font-bold text-xs uppercase tracking-widest px-3 py-1 rounded-full mb-4">Relatório de Inteligência Comercial & BI</span>
-            <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white leading-tight mb-4">
-              ${data.title}
-            </h1>
-            <p class="text-base sm:text-xl text-slate-400 font-medium mb-8">
-              ${data.subtitle}
-            </p>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full">
-              <div class="bg-slate-950/60 border border-slate-800 p-3 rounded-xl text-xs font-semibold text-slate-300 flex items-center gap-2">
-                <i class="fa-solid fa-bolt text-brand-400"></i> João (1,3m & 122 Propostas)
-              </div>
-              <div class="bg-slate-950/60 border border-slate-800 p-3 rounded-xl text-xs font-semibold text-slate-300 flex items-center gap-2">
-                <i class="fa-solid fa-moon text-amber-400"></i> Arthur (1.876 msgs & 19 Visitas)
-              </div>
-              <div class="bg-slate-950/60 border border-slate-800 p-3 rounded-xl text-xs font-semibold text-slate-300 flex items-center gap-2">
-                <i class="fa-solid fa-bullseye text-emerald-400"></i> Murilo (2,5x Follow-up)
-              </div>
-              <div class="bg-slate-950/60 border border-slate-800 p-3 rounded-xl text-xs font-semibold text-slate-300 flex items-center gap-2">
-                <i class="fa-solid fa-shield-halved text-cyan-400"></i> Nívea & Izabel (&lt;1,5% Perda)
-              </div>
-            </div>
-          </div>
-        `;
-      } else if (data.type === 'conclusion') {
-        viewport.innerHTML = `
-          <div class="flex-1 flex flex-col justify-center items-center text-center max-w-4xl mx-auto">
-            <span class="bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 font-bold text-xs uppercase tracking-widest px-3 py-1 rounded-full mb-3">Sinergia Comercial</span>
-            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-2">${data.title}</h2>
-            <p class="text-sm sm:text-base text-slate-400 mb-8">${data.subtitle}</p>
-
-            <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 w-full text-left mb-6">
-              <div class="bg-slate-950/80 border border-brand-500/30 p-3.5 rounded-2xl">
-                <div class="text-brand-400 font-extrabold text-sm mb-1">João</div>
-                <div class="text-xs font-bold text-slate-200">Tração Inicial</div>
-                <div class="text-[11px] text-slate-400 mt-1">1,3m resposta & 122 propostas</div>
-              </div>
-
-              <div class="bg-slate-950/80 border border-amber-500/30 p-3.5 rounded-2xl">
-                <div class="text-amber-400 font-extrabold text-sm mb-1">Arthur</div>
-                <div class="text-xs font-bold text-slate-200">Disponibilidade</div>
-                <div class="text-[11px] text-slate-400 mt-1">Plantão & 19 visitas no imóvel</div>
-              </div>
-
-              <div class="bg-slate-950/80 border border-emerald-500/30 p-3.5 rounded-2xl">
-                <div class="text-emerald-400 font-extrabold text-sm mb-1">Murilo</div>
-                <div class="text-xs font-bold text-slate-200">Fechamento</div>
-                <div class="text-[11px] text-slate-400 mt-1">Persistência 2,5x & menor perda</div>
-              </div>
-
-              <div class="bg-slate-950/80 border border-purple-500/30 p-3.5 rounded-2xl">
-                <div class="text-purple-400 font-extrabold text-sm mb-1">Izabel</div>
-                <div class="text-xs font-bold text-slate-200">Gestão de Escala</div>
-                <div class="text-[11px] text-slate-400 mt-1">769 leads & 51 agendamentos</div>
-              </div>
-
-              <div class="bg-slate-950/80 border border-cyan-500/30 p-3.5 rounded-2xl">
-                <div class="text-cyan-400 font-extrabold text-sm mb-1">Nívea</div>
-                <div class="text-xs font-bold text-slate-200">Desperdício Zero</div>
-                <div class="text-[11px] text-slate-400 mt-1">&lt;1% perda & 20m prontidão</div>
-              </div>
-            </div>
-
-            <button onclick="switchView('synergy')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-6 py-2.5 rounded-xl text-xs transition-all shadow-lg shadow-indigo-600/30 flex items-center gap-2">
-              <i class="fa-solid fa-circle-nodes"></i> Explorar Matriz de Sinergia
-            </button>
-          </div>
-        `;
+    function handleScroll() {
+      if (window.scrollY > 56) {
+        navbar.classList.add("scrolled");
       } else {
-        // Individual Broker Slides
-        let accentColor = data.color;
-        viewport.innerHTML = `
-          <div class="flex-1 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <span class="bg-${accentColor}-500/20 text-${accentColor}-400 border border-${accentColor}-500/30 font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full">
-                  Superpoder: ${data.power}
-                </span>
-                <span class="text-xs font-bold text-slate-500 uppercase tracking-widest">Análise de Performance</span>
-              </div>
-              <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">${data.broker}</h2>
-            </div>
+        navbar.classList.remove("scrolled");
+      }
+    }
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 my-6">
-              ${renderBrokerMetricCards(data)}
-            </div>
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("mobile-open");
+      menuToggle.classList.toggle("open", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
+    });
 
-            <div class="bg-slate-950/70 border border-slate-800 p-4 rounded-2xl flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center font-bold">
-                  <i class="fa-solid fa-quote-left"></i>
-                </div>
-                <p class="text-xs sm:text-sm text-slate-300 italic">
-                  Destaque Comercial: Dados verificados sem alterações no período analisado.
-                </p>
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("mobile-open");
+        menuToggle.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    /* Pausa vídeo do hero caso o usuário tenha preferência de movimento reduzido */
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const heroVideo = document.getElementById("heroVideo");
+      if (heroVideo) heroVideo.pause();
+    }
+
+    /* =====================================================================
+       RENDERIZAÇÃO DA VITRINE DE EMPREENDIMENTOS E FILTROS
+       ===================================================================== */
+    const portfolioGrid = document.getElementById("portfolioGrid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderPortfolio(filtro = "todos") {
+      const lista = filtro === "todos"
+        ? EMPREENDIMENTOS
+        : EMPREENDIMENTOS.filter((item) => item.status === filtro);
+
+      portfolioGrid.innerHTML = lista.map((item) => `
+        <article class="property-card reveal visible" tabindex="0" role="button" data-id="${escapeHtml(item.id)}" aria-label="Ver detalhes de ${escapeHtml(item.nome)}">
+          <div class="card-media">
+            <img src="${escapeHtml(item.fotos[0])}" alt="${escapeHtml(item.nome)} em ${escapeHtml(item.localizacao)}" loading="lazy" />
+            <div class="card-badges">
+              <span class="status-badge ${escapeHtml(item.badgeClass)}">${escapeHtml(item.status)}</span>
+              <span class="tag-destaque">${escapeHtml(item.destaque)}</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-location">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>${escapeHtml(item.localizacao)}</span>
+            </div>
+            <h3 class="card-title">${escapeHtml(item.nome)}</h3>
+            <p class="card-desc">${escapeHtml(item.resumo)}</p>
+            <div class="card-specs">
+              <span class="spec-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <path d="M3 9h18M9 21V9"/>
+                </svg>
+                ${escapeHtml(item.area)}
+              </span>
+              <span class="spec-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/>
+                </svg>
+                ${escapeHtml(item.suites)}
+              </span>
+            </div>
+            <div class="card-footer">
+              <div>
+                <span class="card-price-label">Valor / Condição</span>
+                <span class="card-price-val">${escapeHtml(item.precoInfo)}</span>
               </div>
-              <button onclick="toggleScriptPanel()" class="text-xs text-brand-400 font-bold hover:underline flex items-center gap-1">
-                Ver Script <i class="fa-solid fa-arrow-right"></i>
+              <button type="button" class="btn-ver-mais">
+                Ver mais informações
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
               </button>
             </div>
           </div>
-        `;
-      }
-    }
+        </article>
+      `).join("");
 
-    // Helper to generate dynamic cards per broker slide
-    function renderBrokerMetricCards(data) {
-      if (data.broker === 'João') {
-        return `
-          <div class="bg-slate-950 border border-brand-500/30 p-5 rounded-2xl glow-card">
-            <span class="text-xs text-slate-400 font-semibold uppercase">Primeiro Contato</span>
-            <div class="text-3xl font-extrabold text-brand-400 mt-1">1,3 min</div>
-            <p class="text-xs text-slate-300 mt-1">Mediana de resposta. 75% em até 15 minutos.</p>
-          </div>
-          <div class="bg-slate-950 border border-brand-500/30 p-5 rounded-2xl glow-card">
-            <span class="text-xs text-slate-400 font-semibold uppercase">Retenção de Atendimento</span>
-            <div class="text-3xl font-extrabold text-emerald-400 mt-1">3,3%</div>
-            <p class="text-xs text-slate-300 mt-1">Menor taxa sem resposta de todo o setor.</p>
-          </div>
-          <div class="bg-slate-950 border border-brand-500/30 p-5 rounded-2xl glow-card md:col-span-2 lg:col-span-1">
-            <span class="text-xs text-slate-400 font-semibold uppercase">Geração de Propostas</span>
-            <div class="text-3xl font-extrabold text-brand-300 mt-1">122 Propostas</div>
-            <p class="text-xs text-slate-300 mt-1">Maior número da equipe (20% das suas conversas).</p>
-          </div>
-        `;
-      } else if (data.broker === 'Arthur') {
-        return `
-          <div class="bg-slate-950 border border-amber-500/30 p-5 rounded-2xl glow-card">
-            <span class="text-xs text-slate-400 font-semibold uppercase">Fora do Horário</span>
-            <div class="text-3xl font-extrabold text-amber-400 mt-1">1.876 msgs</div>
-            <p class="text-xs text-slate-300 mt-1">Atendimento ostensivo à noite e fim de semana (73% &lt;1h).</p>
-          </div>
-          <div class="bg-slate-950 border border-amber-500/30 p-5 rounded-2xl glow-card">
-            <span class="text-xs text-slate-400 font-semibold uppercase">Duração da Relação</span>
-            <div class="text-3xl font-extrabold text-amber-300 mt-1">9 dias</div>
-            <p class="text-xs text-slate-300 mt-1">Mantém cliente ativo (vs 2 a 3 dias do setor).</p>
-          </div>
-          <div class="bg-slate-950 border border-amber-500/30 p-5 rounded-2xl glow-card md:col-span-2 lg:col-span-1">
-            <span class="text-xs text-slate-400 font-semibold uppercase">Visitas Presenciais</span>
-            <div class="text-3xl font-extrabold text-emerald-400 mt-1">19 Visitas</div>
-            <p class="text-xs text-slate-300 mt-1">Recordista de visitas realizadas do setor.</p>
-          </div>
-        `;
-      } else if (data.broker === 'Murilo') {
-        return `
-          <div class="bg-slate-950 border border-emerald-500/30 p-5 rounded-2xl glow-card">
-            <span class="text-xs text-slate-400 font-semibold uppercase">Índice de Reconexão</span>
-            <div class="text-3xl font-extrabold text-emerald-400 mt-1">2,5x</div>
-            <p class="text-xs text-slate-300 mt-1">Média de retomada por cliente (dobro do Arthur).</p>
-          </div>
-          <div class="bg-slate-950 border border-emerald-500/30 p-5 rounded-2xl glow-card">
-            <span class="text-xs text-slate-400 font-semibold uppercase">Visitas Geradas</span>
-            <div class="text-3xl font-extrabold text-slate-100 mt-1">39 Conversas</div>
-            <p class="text-xs text-slate-300 mt-1">Chegaram até a etapa presencial (2º maior).</p>
-          </div>
-          <div class="bg-slate-950 border border-emerald-500/30 p-5 rounded-2xl glow-card md:col-span-2 lg:col-span-1">
-            <span class="text-xs text-slate-400 font-semibold uppercase">Blindagem de Carteira</span>
-            <div class="text-3xl font-extrabold text-emerald-300 mt-1">19 Saídas</div>
-            <p class="text-xs text-slate-300 mt-1">Quem menos perdeu negócio (sumiu/perdido).</p>
-          </div>
-        `;
-      } else if (data.broker === 'Izabel') {
-        return `
-          <div class="bg-slate-950 border border-purple-500/30 p-5 rounded-2xl glow-card">
-            <span class="text-xs text-slate-400 font-semibold uppercase">Volume Gerenciado</span>
-            <div class="text-3xl font-extrabold text-purple-400 mt-1">769 Total</div>
-            <p class="text-xs text-slate-300 mt-1">691 novos clientes atendidos no período.</p>
-          </div>
-          <div class="bg-slate-950 border border-purple-500/30 p-5 rounded-2xl glow-card">
-            <span class="text-xs text-slate-400 font-semibold uppercase">Conversão em Visitas</span>
-            <div class="text-3xl font-extrabold text-purple-300 mt-1">51 Agendadas</div>
-            <p class="text-xs text-slate-300 mt-1">Maior número do setor (além de 103 propostas).</p>
-          </div>
-          <div class="bg-slate-950 border border-purple-500/30 p-5 rounded-2xl glow-card md:col-span-2 lg:col-span-1">
-            <span class="text-xs text-slate-400 font-semibold uppercase">Recepção de Leads</span>
-            <div class="text-3xl font-extrabold text-emerald-400 mt-1">98,5%</div>
-            <p class="text-xs text-slate-300 mt-1">Dos 408 da recepção, só 6 nunca foram chamados.</p>
-          </div>
-        `;
-      } else if (data.broker === 'Nívea') {
-        return `
-          <div class="bg-slate-950 border border-cyan-500/30 p-5 rounded-2xl glow-card">
-            <span class="text-xs text-slate-400 font-semibold uppercase">Desperdício de Leads</span>
-            <div class="text-3xl font-extrabold text-cyan-400 mt-1">&lt; 1% Perda</div>
-            <p class="text-xs text-slate-300 mt-1">Dos 252 recebidos, só 2 nunca foram chamados.</p>
-          </div>
-          <div class="bg-slate-950 border border-cyan-500/30 p-5 rounded-2xl glow-card">
-            <span class="text-xs text-slate-400 font-semibold uppercase">Agilidade de Resposta</span>
-            <div class="text-3xl font-extrabold text-cyan-300 mt-1">20 min</div>
-            <p class="text-xs text-slate-300 mt-1">Mediana de resposta com pronta atenção.</p>
-          </div>
-          <div class="bg-slate-950 border border-cyan-500/30 p-5 rounded-2xl glow-card md:col-span-2 lg:col-span-1">
-            <span class="text-xs text-slate-400 font-semibold uppercase">Retenção de Mensagens</span>
-            <div class="text-3xl font-extrabold text-emerald-400 mt-1">14%</div>
-            <p class="text-xs text-slate-300 mt-1">Taxa sem retorno abaixo do restante do setor.</p>
-          </div>
-        `;
-      }
-      return '';
-    }
-
-    // NAVIGATION CONTROLS
-    function nextSlide() {
-      if (currentSlideIndex < presentationData.length - 1) {
-        currentSlideIndex++;
-        renderSlide(currentSlideIndex);
-      }
-    }
-
-    function prevSlide() {
-      if (currentSlideIndex > 0) {
-        currentSlideIndex--;
-        renderSlide(currentSlideIndex);
-      }
-    }
-
-    function goToSlide(index) {
-      currentSlideIndex = index;
-      renderSlide(currentSlideIndex);
-    }
-
-    function setupKeyboardNavigation() {
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight' || e.key === 'Space') {
-          nextSlide();
-        } else if (e.key === 'ArrowLeft') {
-          prevSlide();
-        } else if (e.key === 's' || e.key === 'S') {
-          toggleScriptPanel();
-        }
+      /* Eventos de clique e teclado para abrir o modal */
+      portfolioGrid.querySelectorAll(".property-card").forEach((card) => {
+        card.addEventListener("click", () => abrirModal(card.dataset.id, card));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            abrirModal(card.dataset.id, card);
+          }
+        });
       });
     }
 
-    // SCRIPT TELEPROMPTER PANEL
-    function updateScriptPanel(slideData, index) {
-      const container = document.getElementById('script-content-body');
-      document.getElementById('script-slide-tag').innerText = `Slide ${index + 1} de ${presentationData.length}`;
-      
-      container.style.fontSize = `${currentScriptFontSize}px`;
-      container.innerHTML = `
-        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs font-semibold text-brand-400 mb-3">
-          Guia do Palestrante • ${slideData.broker ? slideData.broker : slideData.title}
-        </div>
-        <p>${slideData.script}</p>
-      `;
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        renderPortfolio(btn.dataset.filter);
+      });
+    });
+
+    renderPortfolio("todos");
+
+    /* =====================================================================
+       MODAL DETALHADO COM GALERIA DE FOTOS INTERATIVA
+       ===================================================================== */
+    const modalBackdrop = document.getElementById("propertyModal");
+    const modalClose = document.getElementById("modalClose");
+    const modalMainImage = document.getElementById("modalMainImage");
+    const modalThumbs = document.getElementById("modalThumbs");
+    const galleryPrev = document.getElementById("galleryPrev");
+    const galleryNext = document.getElementById("galleryNext");
+
+    let currentProperty = null;
+    let currentPhotoIndex = 0;
+    let lastTriggerElement = null;
+
+    function updateGalleryImage(index) {
+      if (!currentProperty) return;
+      const total = currentProperty.fotos.length;
+      currentPhotoIndex = (index + total) % total;
+
+      modalMainImage.style.opacity = "0.25";
+      setTimeout(() => {
+        modalMainImage.src = currentProperty.fotos[currentPhotoIndex];
+        modalMainImage.alt = `${currentProperty.nome} — Foto ${currentPhotoIndex + 1}`;
+        modalMainImage.style.opacity = "1";
+      }, 120);
+
+      modalThumbs.querySelectorAll(".modal-thumb").forEach((thumb, idx) => {
+        thumb.classList.toggle("active", idx === currentPhotoIndex);
+      });
     }
 
-    function toggleScriptPanel() {
-      const panel = document.getElementById('script-panel');
-      panel.classList.toggle('translate-x-full');
-    }
+    function abrirModal(id, triggerEl) {
+      const property = EMPREENDIMENTOS.find((p) => p.id === id);
+      if (!property) return;
 
-    function changeScriptFontSize(delta) {
-      currentScriptFontSize = Math.max(12, Math.min(20, currentScriptFontSize + delta));
-      document.getElementById('script-content-body').style.fontSize = `${currentScriptFontSize}px`;
-    }
+      currentProperty = property;
+      currentPhotoIndex = 0;
+      lastTriggerElement = triggerEl || null;
 
-    function toggleFullScreen() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
+      /* Preenche textos e metadados */
+      const statusEl = document.getElementById("modalStatus");
+      statusEl.textContent = property.status;
+      statusEl.className = `status-badge ${property.badgeClass}`;
+
+      document.getElementById("modalCategory").textContent = property.categoria;
+      document.getElementById("modalTitle").textContent = property.nome;
+      document.getElementById("modalLocation").textContent = property.localizacao;
+      document.getElementById("modalArea").textContent = property.area;
+      document.getElementById("modalSuites").textContent = property.suites;
+      document.getElementById("modalVagas").textContent = property.vagas;
+      document.getElementById("modalEntrega").textContent = property.entrega;
+      document.getElementById("modalDescription").textContent = property.descricao;
+
+      /* Lista de diferenciais */
+      const featuresEl = document.getElementById("modalFeatures");
+      featuresEl.innerHTML = property.diferenciais.map((dif) => `
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <span>${escapeHtml(dif)}</span>
+        </li>
+      `).join("");
+
+      /* Galeria e miniaturas */
+      modalMainImage.src = property.fotos[0];
+      modalMainImage.alt = `${property.nome} — Foto 1`;
+
+      modalThumbs.innerHTML = property.fotos.map((foto, idx) => `
+        <button type="button" class="modal-thumb ${idx === 0 ? "active" : ""}" data-index="${idx}" aria-label="Ver foto ${idx + 1}">
+          <img src="${escapeHtml(foto)}" alt="" />
+        </button>
+      `).join("");
+
+      modalThumbs.querySelectorAll(".modal-thumb").forEach((thumb) => {
+        thumb.addEventListener("click", () => updateGalleryImage(Number(thumb.dataset.index)));
+      });
+
+      /* Botão direto para o WhatsApp sobre este empreendimento */
+      const mensagemImovel = `Olá! Tenho interesse no empreendimento *${property.nome}* (${property.localizacao}) visto no site da CP Nacional. Gostaria de receber book, disponibilidade e condições.`;
+      document.getElementById("modalWhatsappBtn").href = buildWhatsAppUrl(mensagemImovel);
+
+      /* Link externo opcional configurável por imóvel */
+      const extBtn = document.getElementById("modalExternalBtn");
+      if (property.externalUrl) {
+        extBtn.href = property.externalUrl;
+        extBtn.style.display = "inline-flex";
       } else {
-        if (document.exitFullscreen) document.exitFullscreen();
+        extBtn.style.display = "none";
       }
+
+      /* Abre modal */
+      modalBackdrop.classList.add("open");
+      modalBackdrop.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      modalClose.focus();
     }
 
-    // CHART.JS INITIALIZERS
-    function initCharts() {
-      // Chart 1: Propostas e Visitas
-      const ctx1 = document.getElementById('chart-conversion').getContext('2d');
-      conversionChartInstance = new Chart(ctx1, {
-        type: 'bar',
-        data: {
-          labels: ['João', 'Arthur', 'Murilo', 'Izabel', 'Nívea'],
-          datasets: [
-            {
-              label: 'Propostas Geradas',
-              data: [122, 0, 0, 103, 0],
-              backgroundColor: '#3b82f6',
-              borderRadius: 6
-            },
-            {
-              label: 'Visitas (Realizadas / Agendadas)',
-              data: [0, 19, 39, 51, 0],
-              backgroundColor: '#f59e0b',
-              borderRadius: 6
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { labels: { color: '#94a3b8', font: { family: 'Inter' } } }
-          },
-          scales: {
-            x: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
-            y: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } }
-          }
-        }
-      });
-
-      // Chart 2: Agilidade e Perda
-      const ctx2 = document.getElementById('chart-speed').getContext('2d');
-      speedChartInstance = new Chart(ctx2, {
-        type: 'bar',
-        data: {
-          labels: ['João', 'Arthur', 'Murilo', 'Izabel', 'Nívea'],
-          datasets: [
-            {
-              label: 'Taxa Sem Resposta / Perda (%)',
-              data: [3.3, 0, 0, 1.5, 0.8],
-              backgroundColor: '#10b981',
-              borderRadius: 6
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { labels: { color: '#94a3b8', font: { family: 'Inter' } } }
-          },
-          scales: {
-            x: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
-            y: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } }
-          }
-        }
-      });
-
-      // Chart 3: Radar Sinergia
-      const ctxRadar = document.getElementById('chart-radar').getContext('2d');
-      radarChartInstance = new Chart(ctxRadar, {
-        type: 'radar',
-        data: {
-          labels: ['Agilidade', 'Disponibilidade', 'Persistência', 'Volume / Gestão', 'Desperdício Zero'],
-          datasets: [
-            {
-              label: 'João',
-              data: [100, 40, 50, 70, 90],
-              borderColor: '#2563eb',
-              backgroundColor: 'rgba(37, 99, 235, 0.15)',
-              pointBackgroundColor: '#2563eb'
-            },
-            {
-              label: 'Arthur',
-              data: [60, 100, 70, 50, 80],
-              borderColor: '#f59e0b',
-              backgroundColor: 'rgba(245, 158, 11, 0.15)',
-              pointBackgroundColor: '#f59e0b'
-            },
-            {
-              label: 'Murilo',
-              data: [50, 60, 100, 60, 85],
-              borderColor: '#10b981',
-              backgroundColor: 'rgba(16, 185, 129, 0.15)',
-              pointBackgroundColor: '#10b981'
-            },
-            {
-              label: 'Izabel',
-              data: [70, 50, 65, 100, 95],
-              borderColor: '#8b5cf6',
-              backgroundColor: 'rgba(139, 92, 246, 0.15)',
-              pointBackgroundColor: '#8b5cf6'
-            },
-            {
-              label: 'Nívea',
-              data: [80, 50, 60, 70, 100],
-              borderColor: '#06b6d4',
-              backgroundColor: 'rgba(6, 182, 212, 0.15)',
-              pointBackgroundColor: '#06b6d4'
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { labels: { color: '#cbd5e1', font: { family: 'Inter', size: 12 } } }
-          },
-          scales: {
-            r: {
-              angleLines: { color: '#334155' },
-              grid: { color: '#1e293b' },
-              pointLabels: { color: '#f8fafc', font: { family: 'Inter', size: 11, weight: 'bold' } },
-              ticks: { display: false }
-            }
-          }
-        }
-      });
+    function fecharModal() {
+      modalBackdrop.classList.remove("open");
+      modalBackdrop.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      if (lastTriggerElement) lastTriggerElement.focus();
     }
 
-    // LEAD SIMULATION ENGINE
-    function runLeadSimulation() {
-      const scenario = document.getElementById('sim-scenario').value;
-      const resultBox = document.getElementById('sim-result');
+    modalClose.addEventListener("click", fecharModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) fecharModal();
+    });
+    galleryPrev.addEventListener("click", () => updateGalleryImage(currentPhotoIndex - 1));
+    galleryNext.addEventListener("click", () => updateGalleryImage(currentPhotoIndex + 1));
 
-      const matches = {
-        joao: {
-          broker: "João",
-          tag: "Velocidade Extrema & Proposta Imprópria",
-          color: "brand",
-          reason: "Responde em 1,3 minuto e possui 122 propostas geradas (20% de conversão). Ideal para leads de alta intenção e tomada de decisão imediata."
-        },
-        arthur: {
-          broker: "Arthur",
-          tag: "Plantão & Engajamento Estendido",
-          color: "amber",
-          reason: "Respondeu 1.876 msgs à noite/fim de semana (73% em <1h) e retém o cliente por 9 dias em média até a visita presencial."
-        },
-        murilo: {
-          broker: "Murilo",
-          tag: "Persistência & Fechamento Final",
-          color: "emerald",
-          reason: "Retoma clientes 2,5x e possui o menor índice de saídas (19 perdas). Especialista em conduzir etapas formais na Caixa, cartório e chaves."
-        },
-        izabel: {
-          broker: "Izabel",
-          tag: "Processamento de Escala & Agendamentos",
-          color: "purple",
-          reason: "Gere 769 clientes e bateu o recorde de 51 visitas agendadas e 103 propostas sem perder o controle da recepção."
-        },
-        nivea: {
-          broker: "Nívea",
-          tag: "Proteção contra Perda de Oportunidades",
-          color: "cyan",
-          reason: "Apenas 2 leads não chamados em 252 recebidos (<1% perda). Resposta em 20 min com máxima garantia de retenção."
+    document.addEventListener("keydown", (e) => {
+      if (!modalBackdrop.classList.contains("open")) return;
+      if (e.key === "Escape") fecharModal();
+      if (e.key === "ArrowLeft") updateGalleryImage(currentPhotoIndex - 1);
+      if (e.key === "ArrowRight") updateGalleryImage(currentPhotoIndex + 1);
+    });
+
+    /* =====================================================================
+       FORMULÁRIO DE CAPTAÇÃO DE LEAD COM MÁSCARA DE WHATSAPP E VALIDAÇÃO
+       ===================================================================== */
+    const leadForm = document.getElementById("leadForm");
+    const inputNome = document.getElementById("leadNome");
+    const inputWhatsapp = document.getElementById("leadWhatsapp");
+    const inputEstado = document.getElementById("leadEstado");
+    const formSuccess = document.getElementById("formSuccess");
+    const successMessage = document.getElementById("successMessage");
+    const successWhatsappBtn = document.getElementById("successWhatsappBtn");
+
+    /* Máscara automática de telefone brasileiro */
+    inputWhatsapp.addEventListener("input", (e) => {
+      let digits = e.target.value.replace(/\D/g, "").slice(0, 11);
+      if (digits.length > 6) {
+        digits = digits.replace(/^(\d{2})(\d{4,5})(\d{0,4})$/, "($1) $2-$3");
+      } else if (digits.length > 2) {
+        digits = digits.replace(/^(\d{2})(\d{0,5})$/, "($1) $2");
+      } else if (digits.length > 0) {
+        digits = digits.replace(/^(\d{0,2})$/, "($1");
+      }
+      e.target.value = digits;
+    });
+
+    leadForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      let valid = true;
+      const nome = inputNome.value.trim();
+      const telDigits = inputWhatsapp.value.replace(/\D/g, "");
+      const estado = inputEstado.value;
+      const interesse = (leadForm.querySelector('input[name="interesse"]:checked') || {}).value || "Investimento";
+
+      const setError = (input, errId, condition) => {
+        const errEl = document.getElementById(errId);
+        if (condition) {
+          input.classList.add("error");
+          errEl.classList.add("visible");
+          valid = false;
+        } else {
+          input.classList.remove("error");
+          errEl.classList.remove("visible");
         }
       };
 
-      const selected = matches[scenario];
+      setError(inputNome, "errNome", nome.length < 3);
+      setError(inputWhatsapp, "errWhatsapp", telDigits.length < 10);
+      setError(inputEstado, "errEstado", !estado);
 
-      resultBox.innerHTML = `
-        <div class="w-12 h-12 rounded-2xl bg-${selected.color}-500/20 border border-${selected.color}-500/30 text-${selected.color}-400 flex items-center justify-center font-black text-xl flex-shrink-0">
-          <i class="fa-solid fa-user-check"></i>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-bold text-white text-base">Match Ideal: ${selected.broker}</span>
-            <span class="bg-${selected.color}-500/20 text-${selected.color}-300 text-xs px-2 py-0.5 rounded font-semibold border border-${selected.color}-500/30">${selected.tag}</span>
-          </div>
-          <p class="text-xs text-slate-300 mt-1">${selected.reason}</p>
-        </div>
-      `;
+      if (!valid) return;
+
+      /* Envio opcional para webhook/CRM caso configurado em CONFIG.webhookFormulario */
+      if (CONFIG.webhookFormulario) {
+        try {
+          await fetch(CONFIG.webhookFormulario, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              nome,
+              whatsapp: inputWhatsapp.value,
+              estado,
+              interesse,
+              origem: "Landing Page CP Nacional",
+              enviadoEm: new Date().toISOString()
+            })
+          });
+        } catch (err) {
+          console.warn("Falha ao enviar para o webhook configurado:", err);
+        }
+      }
+
+      /* Feedback seguro (textContent evita XSS) + atalho imediato ao WhatsApp */
+      leadForm.style.display = "none";
+      successMessage.textContent = `Obrigado, ${nome}! Recebemos sua solicitação para ${interesse} (origem: ${estado}). Nossa equipe da CP Nacional entrará em contato pelo número ${inputWhatsapp.value}.`;
+      const msgLead = `Olá! Acabei de preencher o formulário da CP Nacional.\n• Nome: ${nome}\n• Estado: ${estado}\n• Interesse: ${interesse}`;
+      successWhatsappBtn.href = buildWhatsAppUrl(msgLead);
+      formSuccess.classList.add("visible");
+    });
+
+    /* =====================================================================
+       ANIMAÇÕES SUAVES AO ROLAR A PÁGINA (INTERSECTION OBSERVER)
+       ===================================================================== */
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: "0px 0px -40px 0px"
+      });
+
+      revealItems.forEach((el) => observer.observe(el));
+    } else {
+      revealItems.forEach((el) => el.classList.add("visible"));
     }
   </script>
 </body>
